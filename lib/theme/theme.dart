@@ -56,6 +56,10 @@ class QAppThemeController extends ChangeNotifier with WidgetsBindingObserver {
 
   Color get accent {
     final wantDark = isDark;
+    // Two firmwares are dark, so the active one goes first.
+    if (_firmwareIsDark(_activeFirmware) == wantDark) {
+      return _activeFirmware.colors.primary;
+    }
     for (final firmware in _config.firmwares) {
       if (_firmwareIsDark(firmware) == wantDark) {
         return firmware.colors.primary;
@@ -67,7 +71,7 @@ class QAppThemeController extends ChangeNotifier with WidgetsBindingObserver {
   bool get isDark => brightness == Brightness.dark;
 
   static bool _firmwareIsDark(FirmwareEntry firmware) =>
-      firmware.shortName.toLowerCase() == 'unlshd';
+      firmware.shortName.toLowerCase() != 'ofw';
 
   Future<void> loadThemeMode() async {
     final PrefsReader reader;

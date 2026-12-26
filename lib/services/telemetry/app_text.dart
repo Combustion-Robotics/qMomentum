@@ -30,6 +30,7 @@ class AppText {
     'INSTALL',
     'IRDB',
     'MIFARE Classic',
+    'Momentum',
     'Official',
     'Official firmware',
     'RX',

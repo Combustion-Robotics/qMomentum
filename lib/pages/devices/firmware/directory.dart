@@ -594,6 +594,7 @@ bool isDirectoryNetworkFailure(Object e) =>
 FirmwareParser parserForEntry(FirmwareEntry entry) => switch (entry.shortName) {
   'ofw' => OfwParser.instance,
   'unlshd' => UnleashedParser.instance,
+  'mntm' => MomentumParser.instance,
   _ => OfwParser.instance,
 };
 
@@ -744,6 +745,15 @@ class OfwParser extends FirmwareParser {
   @override
   String get directoryUrl =>
       'https://update.flipperzero.one/firmware/directory.json';
+}
+
+class MomentumParser extends FirmwareParser {
+  MomentumParser._();
+  static final MomentumParser instance = MomentumParser._();
+
+  @override
+  String get directoryUrl =>
+      'https://up.momentum-fw.dev/firmware/directory.json';
 }
 
 class UnleashedParser extends FirmwareParser {

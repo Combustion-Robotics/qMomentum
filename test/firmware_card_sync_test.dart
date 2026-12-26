@@ -155,8 +155,8 @@ void main() {
     await tester.pump();
     expect(
       fetchCalls,
-      2,
-      reason: 'the controller prefetched both firmwares on construction',
+      theme.config.firmwares.length,
+      reason: 'the controller prefetched every firmware on construction',
     );
 
     forgetDirectories();
