@@ -133,7 +133,7 @@ Future<bool> _openSetupWindow(AppCore core, List<String> args) async {
   }
 }
 
-/// The window the app's own update opens, at "Updating qUnleashed…", for the
+/// The window the app's own update opens, at "Updating qMomentum…", for the
 /// installed copy that started this download with an [AppUpdateRequest].
 ///
 /// Never the app: that copy is still open, waiting for this window, and one

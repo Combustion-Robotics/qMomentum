@@ -1,10 +1,10 @@
 # Project-level configuration.
 cmake_minimum_required(VERSION 3.14)
-project(qunleashed LANGUAGES CXX)
+project(qmomentum LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "qunleashed")
+set(BINARY_NAME "qmomentum")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -155,10 +155,10 @@ add_subdirectory("runner")
 # soon as anything touches the prefix. `sentry_flutter` builds sentry-native,
 # which includes `GNUInstallDirs`, and that is enough to clear it: the guard
 # then reads false, Flutter's override is skipped, and the prefix stays at the
-# Windows default of `C:/Program Files/qunleashed`. Everything compiles and the
+# Windows default of `C:/Program Files/qmomentum`. Everything compiles and the
 # install step fails trying to write there - `cmake_install.cmake` names the
 # path, so the symptom is three screens of MSB3073 and the cause is one cache
-# line (`CMAKE_INSTALL_PREFIX:PATH=C:/Program Files/qunleashed`).
+# line (`CMAKE_INSTALL_PREFIX:PATH=C:/Program Files/qmomentum`).
 #
 # Evaluating it here, before any plugin is configured, restores the guard's
 # intent rather than removing it: an operator passing `-DCMAKE_INSTALL_PREFIX`

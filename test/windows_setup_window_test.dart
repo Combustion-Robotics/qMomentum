@@ -64,7 +64,7 @@ void main() {
     AppUpdateRequest? update,
     String version = '0.19.0-dev.120',
   }) => WindowsSetupController(
-    executablePath: '${dir.path}${Platform.pathSeparator}qunleashed.exe',
+    executablePath: '${dir.path}${Platform.pathSeparator}qmomentum.exe',
     installed: installed,
     version: AppVersion.tryParse(version),
     update: update,
@@ -139,7 +139,7 @@ void main() {
     tester,
   ) async {
     await show(tester, controller());
-    expect(find.text('qUnleashed'), findsOneWidget);
+    expect(find.text('qMomentum'), findsOneWidget);
     expect(find.text('0.19.0-dev · 120'), findsOneWidget);
     expect(find.text(l10n.windowsSetupInstallTitle), findsOneWidget);
     expect(find.text(l10n.windowsSetupInstallBody), findsOneWidget);
@@ -230,7 +230,7 @@ void main() {
   testWidgets('an Open that fails turns the window into the repair', (
     tester,
   ) async {
-    openError = const ProcessException('qunleashed.exe', [], 'blocked', 5);
+    openError = const ProcessException('qmomentum.exe', [], 'blocked', 5);
     final c = controller(installed: copy, version: '0.19.0-dev.100');
     await show(tester, c);
     await tapUntil(
@@ -466,7 +466,7 @@ void main() {
   });
 
   testWidgets('an installed copy that will not open says so', (tester) async {
-    openError = const ProcessException('qunleashed.exe', [], 'gone', 2);
+    openError = const ProcessException('qmomentum.exe', [], 'gone', 2);
     final c = controller();
     await show(tester, c);
     await tapUntil(
@@ -497,7 +497,7 @@ void main() {
   });
 
   group('the uninstall window', () {
-    const installed = r'C:\Programs\qUnleashed\unins000.exe';
+    const installed = r'C:\Programs\qMomentum\unins000.exe';
     late List<List<String>> uninstalls;
     late Object? startError;
 

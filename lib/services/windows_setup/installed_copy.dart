@@ -18,7 +18,7 @@ class InstalledCopyNotWhole implements Exception {
   String toString() => why;
 }
 
-/// The copy of qUnleashed the Windows setup installed, as the uninstall entry
+/// The copy of qMomentum the Windows setup installed, as the uninstall entry
 /// it writes describes it.
 class InstalledCopy {
   /// For tests: a copy is what [read] finds, which checks that the folder
@@ -27,15 +27,15 @@ class InstalledCopy {
   const InstalledCopy({required this.directory, required this.version});
 
   /// Where the setup puts the uninstall entry: `{AppId}_is1`, with `AppId`
-  /// from `windows/packaging/qunleashed.iss`. That id never changes - a new
+  /// from `windows/packaging/qmomentum.iss`. That id never changes - a new
   /// one would be a second, unrelated app - and a test holds the two equal.
   static const String uninstallKey =
       r'Software\Microsoft\Windows\CurrentVersion\Uninstall'
-      r'\{99F01904-4626-4F6C-8C8B-59D47FD05AF7}_is1';
+      r'\{57DEB2E1-8655-4451-8B3A-EAC6A2DF72B5}_is1';
 
-  static const String executableName = 'qunleashed.exe';
+  static const String executableName = 'qmomentum.exe';
 
-  /// The folder it is in: `%LOCALAPPDATA%\Programs\qUnleashed`, unless the
+  /// The folder it is in: `%LOCALAPPDATA%\Programs\qMomentum`, unless the
   /// install chose another - the setup wizard's folder page, or `/DIR=` from
   /// winget or a script.
   final String directory;
@@ -49,7 +49,7 @@ class InstalledCopy {
   /// The AOT snapshot, under [directory]: without it the executable starts
   /// and exits again with no window and no word, which the download handing
   /// over to it could not tell from success. `AotSnapshot` in
-  /// qunleashed.iss, which checks for it too; a test holds the two equal.
+  /// qmomentum.iss, which checks for it too; a test holds the two equal.
   static const List<String> snapshotPath = ['data', 'app.so'];
 
   /// Why this copy will not start, when that shows without starting it: its

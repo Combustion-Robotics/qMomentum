@@ -7,7 +7,7 @@
 #
 # BUNDLE_DIR is the stripped, stamped copy build/linux.sh stages, ASSET_VERSION
 # is 0.19.0 or 0.19.0-dev.110330, ARCH is x64 or arm64. Writes
-# qunleashed_<ASSET_VERSION>_linux_<ARCH>.{deb,rpm,pkg.tar.zst,AppImage} into
+# qmomentum_<ASSET_VERSION>_linux_<ARCH>.{deb,rpm,pkg.tar.zst,AppImage} into
 # DIST_DIR.
 # --check-pins downloads every pinned tool, for both architectures, and checks
 # each against its digest. docs/adr/0019-linux-packages.md is the decision;
@@ -17,8 +17,8 @@ set -Eeuo pipefail
 unset CDPATH
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-APP_NAME="qunleashed"
-APP_ID="com.darkflippers.qunleashed"
+APP_NAME="qmomentum"
+APP_ID="com.combustionrobotics.qmomentum"
 
 # Pinned by digest, so a file replaced upstream fails the build rather than
 # building our packages or riding inside the AppImage. Keyed by the machine

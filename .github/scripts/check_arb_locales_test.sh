@@ -35,7 +35,7 @@ fixture() {
   cat > translations/app_en.arb <<'ARB'
 {
   "@@locale": "en",
-  "appTitle": "qUnleashed",
+  "appTitle": "qMomentum",
   "@appTitle": {
     "description": "Application name."
   },
@@ -45,7 +45,7 @@ ARB
   cat > translations/app_ru.arb <<'ARB'
 {
   "@@locale": "ru",
-  "appTitle": "qUnleashed",
+  "appTitle": "qMomentum",
   "languageName": "Русский"
 }
 ARB
@@ -242,7 +242,7 @@ expect_err "and says how many there were" "more than once"
 # A file that declares nothing is the one case where silence is right:
 # gen-l10n takes the filename's locale, which is what this would have written.
 fixture
-printf '{\n  "appTitle": "qUnleashed"\n}' > translations/app_de.arb
+printf '{\n  "appTitle": "qMomentum"\n}' > translations/app_de.arb
 cp translations/app_de.arb "$work/keep/app_de.arb"
 run --write
 expect_rc "a file that declares no locale is not an error" 0

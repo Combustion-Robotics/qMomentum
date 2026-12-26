@@ -13,7 +13,7 @@ import 'dart:isolate';
 
 import 'logging.dart';
 
-/// Opens a bundled qUnleashed native FFI library by its base name (without the
+/// Opens a bundled qMomentum native FFI library by its base name (without the
 /// `lib` prefix / platform extension).
 ///
 /// Raises [NativeEngineUnavailable] when the library is missing or the platform

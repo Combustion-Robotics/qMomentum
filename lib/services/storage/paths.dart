@@ -119,27 +119,27 @@ Future<io.File> atpIndexFile() async {
 // start of one. Windows' "delete settings and cache" on uninstall removes
 // whatever there starts with an entry of [kAppTempNames], so a new scratch
 // folder there takes its name from a constant in that list - and every one
-// starts with `qunleashed`, because the temporary folder is shared with every
+// starts with `qmomentum`, because the temporary folder is shared with every
 // other program and a generic prefix would delete theirs too.
-const String kAppUpdateTempName = 'qunleashed-update';
-const String kShareTempName = 'qunleashed_share';
-const String kDroppedTempName = 'qunleashed_dropped';
-const String kDraggedTempName = 'qunleashed_dragged';
-const String kFirmwareTempPrefix = 'qunleashed-fw-';
-const String kManifestTempPrefix = 'qunleashed-manifest-';
-const String kIrDownloadTempPrefix = 'qunleashed-irdb-';
+const String kAppUpdateTempName = 'qmomentum-update';
+const String kShareTempName = 'qmomentum_share';
+const String kDroppedTempName = 'qmomentum_dropped';
+const String kDraggedTempName = 'qmomentum_dragged';
+const String kFirmwareTempPrefix = 'qmomentum-fw-';
+const String kManifestTempPrefix = 'qmomentum-manifest-';
+const String kIrDownloadTempPrefix = 'qmomentum-irdb-';
 
 /// What the one Windows download writes when it cannot start the app, or when
 /// the app ends with an error and a file of it is missing: `LaunchErrorFile` in
 /// `windows/packaging/launcher.cs`.
-const String kLaunchErrorTempName = 'qunleashed-launch-error.txt';
+const String kLaunchErrorTempName = 'qmomentum-launch-error.txt';
 
 /// Where the one Windows download unpacks the app to run it, and - in a
 /// folder per run, removed after - its setup to hand switches to or the app
 /// for an update's window: `windows/packaging/launcher.cs`, which a test
 /// holds to these.
-const String kDownloadAppTempPrefix = 'qunleashed-self-';
-const String kDownloadSetupTempPrefix = 'qunleashed-setup-';
+const String kDownloadAppTempPrefix = 'qmomentum-self-';
+const String kDownloadSetupTempPrefix = 'qmomentum-setup-';
 
 /// Everything above, for the uninstall to match against.
 const List<String> kAppTempNames = [

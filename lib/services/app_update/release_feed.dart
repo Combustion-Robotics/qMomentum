@@ -28,7 +28,7 @@ enum ReleaseTrack {
   dev,
 }
 
-/// A release's one Windows download, `qunleashed_<version>_windows_x64.exe`,
+/// A release's one Windows download, `qmomentum_<version>_windows_x64.exe`,
 /// with the checksum its `SHA256SUMS` gives.
 ///
 /// The same file is what a user downloads and what an installed copy runs to
@@ -51,7 +51,7 @@ class ReleaseAsset {
   final AppVersion version;
 
   static final RegExp _name = RegExp(
-    r'^qunleashed_(\d+\.\d+\.\d+(?:-dev\.\d+)?)_windows_x64\.exe$',
+    r'^qmomentum_(\d+\.\d+\.\d+(?:-dev\.\d+)?)_windows_x64\.exe$',
   );
 
   /// The asset [name] describes, or null when it is not the Windows download
@@ -244,7 +244,8 @@ class ReleaseFeed {
 
   /// The repository the releases are published from. The About page links
   /// it too, so the two cannot name different repositories.
-  static const String repoUrl = 'https://github.com/DarkFlippers/qUnleashed';
+  static const String repoUrl =
+      'https://github.com/Combustion-Robotics/qMomentum';
 
   static const String releasesUrl = '$repoUrl/releases';
 

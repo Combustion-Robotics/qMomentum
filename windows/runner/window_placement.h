@@ -32,10 +32,10 @@ struct WindowPlacement {
 
 // Under HKEY_CURRENT_USER, named after Runner.rc's CompanyName and
 // ProductName. The uninstaller deletes it along with the rest of the app's
-// data (DeleteAppData in windows/packaging/qunleashed.iss), and
+// data (DeleteAppData in windows/packaging/qmomentum.iss), and
 // test/window_placement_guard_test.dart holds the two to the same name.
 inline constexpr wchar_t kWindowPlacementKey[] =
-    L"Software\\com.darkflippers\\qUnleashed\\Window";
+    L"Software\\com.combustionrobotics\\qMomentum\\Window";
 
 // The placement the last run saved, moved wholly onto the monitor it overlaps.
 //

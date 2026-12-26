@@ -14,7 +14,7 @@ final _hash = 'a' * 64;
 /// [notes] is given - the digest of exactly those notes, as the publish job
 /// writes it.
 String fakeSums(String version, {String? notes}) => [
-  '$_hash *qunleashed_${version}_windows_x64.exe',
+  '$_hash *qmomentum_${version}_windows_x64.exe',
   if (notes != null) '${notesDigest(notes)} *${ReleaseFeed.notesName}',
 ].join('\n');
 

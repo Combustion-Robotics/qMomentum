@@ -46,7 +46,7 @@ class _FakeBuildServer {
   Future<void> _handle(HttpRequest request) async {
     final body = await request.fold<List<int>>([], (a, b) => a..addAll(b));
     final userAgent = request.headers.value(HttpHeaders.userAgentHeader) ?? '';
-    if (!userAgent.contains('qUnleashed')) {
+    if (!userAgent.contains('qMomentum')) {
       failures.add('user-agent: $userAgent');
     }
     if (request.headers.value('X-QU-Sign') != _expectedSign(request, body)) {

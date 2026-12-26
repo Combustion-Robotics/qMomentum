@@ -48,7 +48,7 @@ void main() {
   }
 
   WindowsSetupController controller() => WindowsSetupController(
-    executablePath: r'C:\Temp\qunleashed-self-1\qunleashed.exe',
+    executablePath: r'C:\Temp\qmomentum-self-1\qmomentum.exe',
     installed: null,
     version: null,
     onJustRun: () async {},

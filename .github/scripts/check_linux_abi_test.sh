@@ -111,7 +111,7 @@ elf() {
 # root, libraries under lib/, and sentry's crash handler beside them - which
 # the guard requires by name, so every bundle here carries a working one.
 make_bundle() {
-  elf "$1/qunleashed" 755
+  elf "$1/qmomentum" 755
   elf "$1/lib/libflutter_linux_gtk.so" 644
   elf "$1/lib/libjni.so" 644
   elf "$1/lib/crashpad_handler" 755
@@ -136,7 +136,7 @@ ON_FLOOR="$(
   undef CXXABI_1.3.13 __cxa_throw
   undef GCC_3.0 _Unwind_Resume
   undef CURL_OPENSSL_4 curl_easy_init
-  defined Base qunleashed_main
+  defined Base qmomentum_main
 )"
 
 # What varies between invocations, as section-scoped defaults rather than four
@@ -278,20 +278,20 @@ expect_red "a too-new symbol in a library only is refused, and names it" \
   "STUB_SYMBOLS_libjni_so=$ON_FLOOR$(undef GLIBC_2.38 strlcpy)"
 
 expect_red "a too-new symbol in the app binary only is refused, and names it" \
-  "qunleashed needs GLIBC_2.38" -- 2.72.4 "$ON_FLOOR" \
-  "STUB_SYMBOLS_qunleashed=$ON_FLOOR$(undef GLIBC_2.38 strlcpy)"
+  "qmomentum needs GLIBC_2.38" -- 2.72.4 "$ON_FLOOR" \
+  "STUB_SYMBOLS_qmomentum=$ON_FLOOR$(undef GLIBC_2.38 strlcpy)"
 
 # And on a green run, where no fault names anything, the summary is the only
 # thing that can say where a family came from. Each family a needle names lives
 # in one image only, so the needles hold whatever order the guard reads the
 # images in.
 expect_green "the summary names an image for each family" \
-  "CXXABI via qunleashed" "CURL_OPENSSL via lib/libflutter_linux_gtk.so" \
+  "CXXABI via qmomentum" "CURL_OPENSSL via lib/libflutter_linux_gtk.so" \
   -- 2.72.4 "$(undef GLIBC_2.2.5 printf)" \
   "STUB_SYMBOLS_libflutter_linux_gtk_so=$(
     undef GLIBC_2.2.5 printf
     undef CURL_OPENSSL_4 curl_easy_init
-  )" "STUB_SYMBOLS_qunleashed=$(
+  )" "STUB_SYMBOLS_qmomentum=$(
     undef GLIBC_2.35 memcpy
     undef CXXABI_1.3.13 __cxa_throw
   )"
@@ -299,7 +299,7 @@ expect_green "the summary names an image for each family" \
 # objdump failing on one image is the same hole from the other side: the
 # aggregate "found no references" check is satisfied by any one readable file.
 expect_red "objdump failing on the app binary is refused" \
-  "could not read" -- 2.72.4 "$ON_FLOOR" "STUB_FAIL_qunleashed=1"
+  "could not read" -- 2.72.4 "$ON_FLOOR" "STUB_FAIL_qmomentum=1"
 
 expect_red "objdump failing on a library is refused" \
   "could not read" -- 2.72.4 "$ON_FLOOR" "STUB_FAIL_libflutter_linux_gtk_so=1"
@@ -401,7 +401,7 @@ link_case link-out bin/crashpad_handler "$TMP/outside-elf" \
   "a link out of the bundle is refused, however good its target"
 link_case link-in bin/crashpad_handler ../lib/crashpad_handler \
   "a link inside the bundle is refused too"
-link_case app-link qunleashed "$TMP/outside-elf" \
+link_case app-link qmomentum "$TMP/outside-elf" \
   "the app binary as a link is refused too"
 # objdump reading it would fail here, and that would stop the run before the
 # symbol fault is counted.
@@ -517,7 +517,7 @@ expect_red "a trailing slash on a bad bundle names the program as usual" \
 # yourself" - and checks one that was not asked for.
 SUT_BUNDLE="/"
 expect_red "the root directory is taken as given, not as no argument" \
-  "App binary not found: //qunleashed" -- 2.72.4 "$ON_FLOOR"
+  "App binary not found: //qmomentum" -- 2.72.4 "$ON_FLOOR"
 
 # A relative bundle is the one under the current directory, whatever CDPATH
 # the caller has: through it, cd would go to the decoy and print its path,
@@ -558,7 +558,7 @@ SUT_BUNDLE="$BUNDLE"
 # needs from the host. The on-floor fixture's `Base` line cannot prove this is
 # filtered, because `Base` carries no version to misread.
 expect_green "a defined symbol above the floor is not a requirement" \
-  -- 2.72.4 "$ON_FLOOR$(defined GLIBC_2.38 _ZN9qunleashed)"
+  -- 2.72.4 "$ON_FLOOR$(defined GLIBC_2.38 _ZN9qmomentum)"
 
 # The symbol name is the last field, so a mangled name carrying an
 # uppercase-and-digits run must not be read as a version requirement.
@@ -604,7 +604,7 @@ expect_red "unparseable objdump output is refused" \
 
 BARE="$TMP/bare"
 mkdir -p "$BARE"
-: >"$BARE/qunleashed"
+: >"$BARE/qmomentum"
 SUT_BUNDLE="$BARE"
 expect_red "a bundle with no shared libraries is refused" \
   "Found no shared libraries" -- 2.72.4 "$ON_FLOOR"

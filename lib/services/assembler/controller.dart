@@ -18,10 +18,13 @@ export 'backend_mode.dart';
 const String kOfficialIndexUrl =
     'https://update.flipperzero.one/firmware/directory.json';
 const String kUnleashedIndexUrl = 'https://up.unleashedflip.com/directory.json';
+const String kMomentumIndexUrl =
+    'https://up.momentum-fw.dev/firmware/directory.json';
 
 enum AssemblerSdkSource {
   unleashed(kUnleashedIndexUrl),
   official(kOfficialIndexUrl),
+  momentum(kMomentumIndexUrl),
   custom(null);
 
   const AssemblerSdkSource(this.url);

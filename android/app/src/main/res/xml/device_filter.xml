@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The USB devices Android offers to open qUnleashed for.
+<!-- The USB devices Android offers to open qMomentum for.
 
      Only the ids flipperlib takes for a Flipper: the serial port
      (UsbPlatform.includeDevice) and the DFU bootloader (FlipperlibPlugin.isDfu).

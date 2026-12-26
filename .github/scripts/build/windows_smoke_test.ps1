@@ -22,7 +22,7 @@ param(
 # windows_launcher_test.ps1 has only the download's part; and /RELAUNCH.
 #
 # Not run on a developer's machine unless asked: it installs into, and then
-# removes, the same %LOCALAPPDATA%\Programs\qUnleashed a real install uses,
+# removes, the same %LOCALAPPDATA%\Programs\qMomentum a real install uses,
 # and deletes from the same %APPDATA% folder the app keeps its settings in.
 # docs/adr/0018-windows-installer-and-app-updates.md has the decisions.
 
@@ -30,37 +30,37 @@ $ErrorActionPreference = "Stop"
 
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..")).Path
 if ([string]::IsNullOrWhiteSpace($Download)) {
-    $found = @(Get-ChildItem -Path (Join-Path $RootDir "dist") -Filter "qunleashed_*_windows_x64.exe")
+    $found = @(Get-ChildItem -Path (Join-Path $RootDir "dist") -Filter "qmomentum_*_windows_x64.exe")
     if ($found.Count -ne 1) {
-        throw "Expected one qunleashed_*_windows_x64.exe in dist\, found $($found.Count)."
+        throw "Expected one qmomentum_*_windows_x64.exe in dist\, found $($found.Count)."
     }
     $Download = $found[0].FullName
 }
 $name = [System.IO.Path]::GetFileName($Download)
-if ($name -notmatch '^qunleashed_(.+)_windows_x64\.exe$') {
+if ($name -notmatch '^qmomentum_(.+)_windows_x64\.exe$') {
     throw "$name is not named like the Windows download."
 }
 $Version = $Matches[1]
 
-# `AppId` in qunleashed.iss, which names the uninstall entry.
-$UninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{99F01904-4626-4F6C-8C8B-59D47FD05AF7}_is1"
-$InstallDir = Join-Path $env:LOCALAPPDATA "Programs\qUnleashed"
-$Shortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "qUnleashed.lnk"
+# `AppId` in qmomentum.iss, which names the uninstall entry.
+$UninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{57DEB2E1-8655-4451-8B3A-EAC6A2DF72B5}_is1"
+$InstallDir = Join-Path $env:LOCALAPPDATA "Programs\qMomentum"
+$Shortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "qMomentum.lnk"
 # "smoke test" with a space, then a Cyrillic word, spelled by code point:
 # Windows PowerShell reads a script with no byte order mark in the ANSI code
 # page, so this one stays ASCII.
 $Cyrillic = -join @([char]0x0442, [char]0x0435, [char]0x0441, [char]0x0442)
-$LogDir = Join-Path ([System.IO.Path]::GetTempPath()) "qunleashed smoke $Cyrillic $PID"
+$LogDir = Join-Path ([System.IO.Path]::GetTempPath()) "qmomentum smoke $Cyrillic $PID"
 # Where the app keeps its settings: `getApplicationSupportDirectory`, from the
 # company and product names in windows/runner/Runner.rc.
-$SupportDir = Join-Path $env:APPDATA "com.darkflippers\qUnleashed"
-$ShareDir = Join-Path ([System.IO.Path]::GetTempPath()) "qunleashed_share"
+$SupportDir = Join-Path $env:APPDATA "com.combustionrobotics\qMomentum"
+$ShareDir = Join-Path ([System.IO.Path]::GetTempPath()) "qmomentum_share"
 
-if ((Test-Path $UninstallKey) -or (Test-Path (Join-Path $InstallDir "qunleashed.exe"))) {
-    throw "qUnleashed is already installed here, so this test would prove nothing and then uninstall it. Run it on a machine without one."
+if ((Test-Path $UninstallKey) -or (Test-Path (Join-Path $InstallDir "qmomentum.exe"))) {
+    throw "qMomentum is already installed here, so this test would prove nothing and then uninstall it. Run it on a machine without one."
 }
 if ((Test-Path $SupportDir) -or (Test-Path $ShareDir)) {
-    throw "qUnleashed has left data on this machine, which this test would delete. Run it on a machine without any."
+    throw "qMomentum has left data on this machine, which this test would delete. Run it on a machine without any."
 }
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
@@ -108,7 +108,7 @@ function Assert-Installed([string]$Step) {
     # The executable, the snapshot without which it exits with no window, the
     # engine, the MSVC runtime, the marker that lets it update itself, and the
     # uninstaller.
-    foreach ($file in @("qunleashed.exe", "data\app.so", "flutter_windows.dll", "vcruntime140.dll", ".qunleashed-installation", "unins000.exe")) {
+    foreach ($file in @("qmomentum.exe", "data\app.so", "flutter_windows.dll", "vcruntime140.dll", ".qmomentum-installation", "unins000.exe")) {
         if (-not (Test-Path (Join-Path $InstallDir $file))) {
             throw "${Step}: no $file in $InstallDir."
         }
@@ -141,14 +141,14 @@ function Assert-Installed([string]$Step) {
 # its own exit says little: what it removed is polled for instead.
 function Assert-Uninstalled([string]$Step) {
     $deadline = (Get-Date).AddMinutes(2)
-    while (((Test-Path $UninstallKey) -or (Test-Path (Join-Path $InstallDir "qunleashed.exe"))) -and (Get-Date) -lt $deadline) {
+    while (((Test-Path $UninstallKey) -or (Test-Path (Join-Path $InstallDir "qmomentum.exe"))) -and (Get-Date) -lt $deadline) {
         Start-Sleep -Milliseconds 500
     }
     if (Test-Path $UninstallKey) {
         throw "${Step}: the uninstall entry is still there."
     }
-    if (Test-Path (Join-Path $InstallDir "qunleashed.exe")) {
-        throw "${Step}: qunleashed.exe is still in $InstallDir."
+    if (Test-Path (Join-Path $InstallDir "qmomentum.exe")) {
+        throw "${Step}: qmomentum.exe is still in $InstallDir."
     }
     if (Test-Path $Shortcut) {
         throw "${Step}: the Start menu shortcut is still there."
@@ -174,7 +174,7 @@ $Cache = Join-Path $SupportDir "http_cache"
 # A Cyrillic name, spelled by code point: Windows PowerShell reads a script
 # with no byte order mark in the ANSI code page, so this one stays ASCII.
 $Named = Join-Path $SupportDir (-join @([char]0x043A, [char]0x0435, [char]0x0448))
-$UserFile = Join-Path $SupportDir "qUnleashed\keep.txt"
+$UserFile = Join-Path $SupportDir "qMomentum\keep.txt"
 $Shared = Join-Path $ShareDir "shared.txt"
 function New-AppData {
     foreach ($file in @($Settings, (Join-Path $Cache "entry"), (Join-Path $Named "entry"), $UserFile, $Shared)) {

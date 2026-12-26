@@ -17,7 +17,7 @@ import io.flutter.plugin.common.MethodChannel
  * Android MediaSession bridge used by Wrist Remote.
  *
  * A wearable can keep talking to Android as if it were controlling music while
- * qUnleashed turns those transport/volume commands into semantic media inputs
+ * qMomentum turns those transport/volume commands into semantic media inputs
  * and forwards them to Dart over a MethodChannel.
  *
  * Gesture recognition lives in Dart so single taps only incur the double-tap
@@ -39,7 +39,7 @@ class MediaRemoteChannel(
         private const val TAG = "WristRemote"
 
         /** The app name is a brand and is never translated. */
-        private const val APP_NAME = "qUnleashed"
+        private const val APP_NAME = "qMomentum"
 
         // Only reached if Dart ever calls start() without metadata; the live
         // path always sends the localized pair. These mirror the English of
@@ -104,7 +104,7 @@ class MediaRemoteChannel(
         }
 
         trace("creating MediaSession pid=${android.os.Process.myPid()}")
-        val session = MediaSession(appContext, "qUnleashed Wrist Remote")
+        val session = MediaSession(appContext, "qMomentum Wrist Remote")
         // Publish ownership immediately so any cleanup path can release a
         // partially configured session. start() itself is synchronous on the
         // platform thread, so stop() cannot interleave with this block.

@@ -1,7 +1,7 @@
 // Where the app's folder goes when the obvious place will not hold it.
 //
 // QUNLEASHED-5 / #514. Three Windows installs could not create
-// `Documents\qUnleashed`, and because every path in `paths.dart` hangs off
+// `Documents\qMomentum`, and because every path in `paths.dart` hangs off
 // that one directory, every storage feature on those machines failed -
 // `PathNotFoundException ... errno = 2` out of whatever the user had tapped.
 // #435 had already made Windows *ask* where Documents is instead of assuming
@@ -256,7 +256,7 @@ void main() {
     // nothing else holds. Left set, `usedFallback` keeps the support folder
     // ahead of Documents for ever - so a chosen folder that later fails skips
     // Documents entirely, lands back on the fallback, and the notice then
-    // reads "qUnleashed could not use the Documents folder" about a Documents
+    // reads "qMomentum could not use the Documents folder" about a Documents
     // folder that is working. The user goes and diagnoses the wrong thing.
     //
     // The case below does not catch this: it never arrives in the fallback,
@@ -383,7 +383,7 @@ void main() {
 
   test('an empty support path is not treated as a folder', () async {
     // `io.Directory('')` reaches `pathJoin` as a relative path, so the app
-    // would create `qUnleashed` beside its own executable and write the
+    // would create `qMomentum` beside its own executable and write the
     // user's keys there. `_windowsDocumentsDirectory` guards its own answer
     // for this; the support folder is the other way in.
     debugUseDocumentsCandidates([blocked('Documents')]);
@@ -392,7 +392,7 @@ void main() {
     await expectLater(resolveDocumentsRoot(), throwsA(isA<Object>()));
 
     expect(
-      io.Directory('qUnleashed').existsSync(),
+      io.Directory('qMomentum').existsSync(),
       isFalse,
       reason: 'relative to the process working directory, which is the repo',
     );

@@ -2,7 +2,7 @@ import Cocoa
 import FlutterMacOS
 import XCTest
 
-@testable import qUnleashed
+@testable import qMomentum
 
 class RunnerTests: XCTestCase {
 

@@ -13,7 +13,7 @@ import 'held_file.dart';
 import 'kept_lines.dart';
 
 InstalledCopy _copy(String? version) => InstalledCopy(
-  directory: r'C:\Users\u\AppData\Local\Programs\qUnleashed',
+  directory: r'C:\Users\u\AppData\Local\Programs\qMomentum',
   version: version == null ? null : AppVersion.tryParse(version),
 );
 
@@ -83,10 +83,10 @@ void main() {
   });
 
   group('what the packaging files must agree on', () {
-    // qunleashed.iss and launcher.cs run in no PR job, so the names both
+    // qmomentum.iss and launcher.cs run in no PR job, so the names both
     // halves use are checked here, from the Dart side.
     test('the uninstall entry is the one the setup writes', () {
-      final iss = File('windows/packaging/qunleashed.iss').readAsStringSync();
+      final iss = File('windows/packaging/qmomentum.iss').readAsStringSync();
       // `{{` is Inno Setup's escape for a literal brace.
       final appId = RegExp(
         r'^AppId=\{(\{[0-9A-F-]+\})$',
@@ -97,7 +97,7 @@ void main() {
 
     test('the snapshot an installed copy cannot start without', () {
       expect(
-        File('windows/packaging/qunleashed.iss').readAsStringSync(),
+        File('windows/packaging/qmomentum.iss').readAsStringSync(),
         contains(
           '#define AotSnapshot "${InstalledCopy.snapshotPath.join(r'\')}"',
         ),
@@ -172,7 +172,7 @@ void main() {
 
     setUp(() async {
       dir = await Directory.systemTemp.createTemp('qu_setup_test_');
-      exe = '${dir.path}${Platform.pathSeparator}qunleashed.exe';
+      exe = '${dir.path}${Platform.pathSeparator}qmomentum.exe';
       ran = [];
       started = [];
       quits = 0;
@@ -385,7 +385,7 @@ void main() {
           final c = controller(installed: afterInstall);
           await c.install();
           expect(c.offersOpen, isFalse);
-          startError = const ProcessException('qunleashed.exe', [], 'gone', 2);
+          startError = const ProcessException('qmomentum.exe', [], 'gone', 2);
           await c.openInstalled();
           expect(c.step, SetupStep.ready);
           expect(c.error, contains('gone'));
@@ -425,7 +425,7 @@ void main() {
       test(
         'a copy Windows will not start turns the choice into a repair',
         () async {
-          startError = const ProcessException('qunleashed.exe', [], 'gone', 2);
+          startError = const ProcessException('qmomentum.exe', [], 'gone', 2);
           final c = controller(installed: afterInstall);
           await c.openInstalled();
           expect(quits, 0);
@@ -504,7 +504,7 @@ void main() {
     });
 
     test('a copy that will not start leaves the window working', () async {
-      startError = const ProcessException('qunleashed.exe', [], 'gone', 2);
+      startError = const ProcessException('qmomentum.exe', [], 'gone', 2);
       final c = controller();
       await c.install();
       await c.openInstalled();
@@ -592,7 +592,7 @@ void main() {
       await c.cancel();
       // Where a hung setup stands, as its log says.
       await File(inDir(WindowsSetupController.logName))
-          .writeAsString('Closing applications: qunleashed.exe');
+          .writeAsString('Closing applications: qmomentum.exe');
       await c.cancel();
       expect(quits, 1);
       final warned = keptAbout(
@@ -601,7 +601,7 @@ void main() {
       // With where the setup had got to, a field for how long (0 s here: the
       // clock itself is not pinned), and before the window went, which would
       // take the report with it.
-      expect(warned.single, contains('Closing applications: qunleashed.exe'));
+      expect(warned.single, contains('Closing applications: qmomentum.exe'));
       expect(warned.single, contains(' s in;'));
       expect(keptAtQuit, [1]);
 

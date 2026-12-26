@@ -65,7 +65,7 @@ void main() {
     // Not through `PathProviderPlatform`: on macOS and Linux
     // `userDocumentsDirectory` reads HOME directly and never asks the plugin,
     // so a stubbed platform interface writes into the developer's real
-    // `Documents/qUnleashed` and leaves it there. The first version of this
+    // `Documents/qMomentum` and leaves it there. The first version of this
     // file did exactly that.
     //
     // Windows does ask the plugin now, for QUNLEASHED-5 - so a stub would

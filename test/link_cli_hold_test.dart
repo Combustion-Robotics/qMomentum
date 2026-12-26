@@ -467,7 +467,7 @@ void main() {
     });
 
     // Android handing the app the cable - the user confirmed "Open
-    // qUnleashed?" for it - is a fresh question for auto-connect, and it has
+    // qMomentum?" for it - is a fresh question for auto-connect, and it has
     // to be one for the restore as well. Cleared for auto-connect alone, the
     // restore would still skip the cable as tried, and nothing would take it
     // back.

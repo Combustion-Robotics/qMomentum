@@ -14,7 +14,7 @@
 /// uses it, and moving it here would buy nothing.
 enum AppPermission {
   /// Android's `MANAGE_EXTERNAL_STORAGE` (API 30+) or `WRITE_EXTERNAL_STORAGE`
-  /// (API 29), which is what reaches `Documents/qUnleashed`.
+  /// (API 29), which is what reaches `Documents/qMomentum`.
   ///
   /// The root cause rather than one of five: `paths.dart` is the single call
   /// site, every storage path in the app hangs off it, and the answer never

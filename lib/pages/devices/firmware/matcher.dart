@@ -32,6 +32,11 @@ class FirmwareMatcher {
     if (installed.version == latest.version) {
       return InstallAction.noUpdate;
     }
+    // Momentum dev builds are told apart by commit, which has no order.
+    if (installed.type == 'mntm' &&
+        installed.channel == FirmwareChannel.development) {
+      return InstallAction.update;
+    }
 
     return _isIncrementalUpdate(installed.version, latest.version)
         ? InstallAction.update
@@ -45,9 +50,11 @@ class FirmwareMatcher {
       return null;
     }
 
-    final normalizedVersion = entry.shortName == 'unlshd'
-        ? _normalizeUnleashedVersion(version)
-        : version;
+    final normalizedVersion = switch (entry.shortName) {
+      'unlshd' => _normalizeUnleashedVersion(version),
+      'mntm' => version.replaceFirst('mntm-dev-', ''),
+      _ => version,
+    };
 
     return _SelectedFirmware(
       type: entry.shortName,
@@ -76,6 +83,9 @@ class FirmwareMatcher {
       'branch_name',
     ]);
 
+    if (raw.toLowerCase().startsWith('mntm-')) {
+      return _parseInstalledMomentum(raw);
+    }
     if (_looksLikeUnleashed(raw, originFork)) {
       return _parseInstalledUnleashed(raw, branchName);
     }
@@ -98,6 +108,25 @@ class FirmwareMatcher {
     return normalizedVersion.contains('unlshd') ||
         normalizedVersion.contains('unleashed') ||
         normalizedOrigin.contains('unleashed');
+  }
+
+  /// A release reports its tag, `mntm-012`. Every dev build reports `mntm-dev`,
+  /// so the commit is what says which one it is.
+  _InstalledFirmware _parseInstalledMomentum(String rawVersion) {
+    final isDev = rawVersion.toLowerCase().startsWith('mntm-dev');
+    final commit = _lookupInfo(const [
+      'devinfo_firmware.commit.hash',
+      'firmware.commit.hash',
+      'firmware_commit_hash',
+      'firmware_commit',
+      'commit.hash',
+      'commit_hash',
+    ]);
+    return _InstalledFirmware(
+      type: 'mntm',
+      channel: isDev ? FirmwareChannel.development : FirmwareChannel.release,
+      version: isDev ? commit ?? rawVersion : rawVersion,
+    );
   }
 
   _InstalledFirmware _parseInstalledUnleashed(

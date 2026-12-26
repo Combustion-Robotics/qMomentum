@@ -52,6 +52,7 @@ class _AssemblerSettingsPageState extends State<AssemblerSettingsPage> {
       switch (source) {
         AssemblerSdkSource.unleashed => 'Unleashed',
         AssemblerSdkSource.official => 'Official',
+        AssemblerSdkSource.momentum => 'Momentum',
         AssemblerSdkSource.custom => s.fliblerSourceCustom,
       };
 

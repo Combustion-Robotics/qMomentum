@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-APP_NAME="qunleashed"
+APP_NAME="qmomentum"
 # The asset version, which carries the channel suffix and build number on a
 # dev build so its filenames differ from the release of the same cycle.
 # Falls back to the numeric name, then to pubspec.

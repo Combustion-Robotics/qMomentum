@@ -65,7 +65,7 @@ class MainActivity : FlutterActivity() {
     }
 
     // Android starts the activity with this intent once the user confirms its
-    // "Open qUnleashed?" dialog for a cable, or straight away if they made the
+    // "Open qMomentum?" dialog for a cable, or straight away if they made the
     // app the default for it; either way the app now holds the USB permission.
     // A dial still waiting on its own request sees that grant (flipperlib's
     // permission gate). One that already ended left the port claimed, so

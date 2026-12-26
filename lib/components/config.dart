@@ -27,6 +27,17 @@ class QAppConfig {
           tertiary: Color(0xFFFFD580),
         ),
       ),
+      FirmwareEntry(
+        name: 'Momentum',
+        shortName: 'mntm',
+        icon: 'mntm.png',
+        matchKeywords: ['momentum', 'next-flip'],
+        colors: FirmwareColors(
+          primary: Color(0xFF7D74D9),
+          secondary: Color(0xFF5D58A7),
+          tertiary: Color(0xFFFF9A2B),
+        ),
+      ),
     ],
   );
 

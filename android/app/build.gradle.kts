@@ -5,7 +5,7 @@ import java.util.Properties
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
+    id("com.google.gms.google-services") apply false
     // END: FlutterFire Configuration
     id("dev.flutter.flutter-gradle-plugin")
     // The Flutter plugin is what turns R8 on here: it sets
@@ -15,6 +15,11 @@ plugins {
     // plugin reads minification from the AGP variant inside `onVariants`, long
     // after both `apply`s - but it is written in the order it reads in.
     id("io.sentry.android.gradle")
+}
+
+// Without the Firebase config the app builds and gets no push notifications.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 /// A `.properties` file, or an empty set of properties if it is not there.
@@ -48,7 +53,7 @@ android {
     ndkVersion = flutter.ndkVersion
 
     defaultConfig {
-        applicationId = "com.darkflippers.qunleashed"
+        applicationId = "com.combustionrobotics.qmomentum"
 
         minSdk = 29
         targetSdk = flutter.targetSdkVersion

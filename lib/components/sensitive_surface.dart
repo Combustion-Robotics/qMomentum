@@ -47,7 +47,7 @@ mixin SensitiveSurface on Widget {}
 ///
 ///  * **The navigation** - `_BottomTab` in `app/nav_bar.dart` and `_RailText`
 ///    beside it, the side bar's names, and with them the update badge's status,
-///    whose only values are a qUnleashed release version from the update feed
+///    whose only values are a qMomentum release version from the update feed
 ///    and a download percentage.
 ///  * **Device identity the project has decided it is willing to see** - the
 ///    Flipper's name, its serial, its BLE MAC and the rest of `device info`,

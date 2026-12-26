@@ -1,4 +1,4 @@
-This copy of qUnleashed was installed by its setup program.
+This copy of qMomentum was installed by its setup program.
 
 The app reads this file to decide that it may update itself by running a newer
 setup. Deleting it makes the app treat this folder as a portable copy, which is

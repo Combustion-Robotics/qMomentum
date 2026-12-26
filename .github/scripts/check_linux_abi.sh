@@ -139,7 +139,7 @@ ROOT_DIR="${QU_REPO_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 
 # Not configurable. build/linux.sh and linux/CMakeLists.txt both hardcode the
 # same name, so an override could only ever name a bundle that does not exist.
-APP_NAME=qunleashed
+APP_NAME=qmomentum
 
 # Programs the bundle must carry, relative to it, so that the program check
 # cannot go quiet: with none found it would pass having checked nothing.
@@ -510,7 +510,7 @@ check_artifact() {
       "Could not read a version out of '$reference'." \
       "The extraction and the split disagree; fix this guard."
     # Relative to the bundle, which is where the interesting part of the path
-    # is: `qunleashed` is this project's own code, `lib/something.so` is a
+    # is: `qmomentum` is this project's own code, `lib/something.so` is a
     # plugin's, and the absolute prefix is the same for all of them.
     culprit="${needed_by[$reference]#"$bundle"/}"
     [[ -n "${family_image[$family]:-}" ]] || family_image[$family]="$culprit"

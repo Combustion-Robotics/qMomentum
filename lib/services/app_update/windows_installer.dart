@@ -61,12 +61,12 @@ class UpdateWindowException implements Exception {
 /// Runs a newer installer over the installed copy of the app.
 ///
 /// The sequence is: download the release's Windows file into
-/// `%TEMP%\qunleashed-update`, check it against the release's `SHA256SUMS`,
+/// `%TEMP%\qmomentum-update`, check it against the release's `SHA256SUMS`,
 /// note which version it is for, start it detached with an [AppUpdateRequest],
 /// wait for its window to say it is up, and close the app the normal way so
 /// the Flipper link is released and reports are flushed (`AppShutdown`).
-/// That file opens its window at "Updating qUnleashed…" and runs the setup it
-/// carries with [AppUpdateRequest.setupSwitches], which `qunleashed.iss`
+/// That file opens its window at "Updating qMomentum…" and runs the setup it
+/// carries with [AppUpdateRequest.setupSwitches], which `qmomentum.iss`
 /// documents: the setup waits for this process to exit (`/WAITPID`),
 /// installs silently, and starts the new version (`/RELAUNCH`).
 ///
@@ -104,8 +104,8 @@ class WindowsInstaller {
        _processId = processId ?? pid;
 
   /// The file the installer puts beside the executable. Its name is
-  /// `MarkerName` in `qunleashed.iss`; the two must agree.
-  static const String markerName = '.qunleashed-installation';
+  /// `MarkerName` in `qmomentum.iss`; the two must agree.
+  static const String markerName = '.qmomentum-installation';
 
   /// The setup's own log, beside the download. The setup shows nothing of its
   /// own, so after a failed update this file is the only account of what it
