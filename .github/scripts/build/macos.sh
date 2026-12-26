@@ -2,8 +2,8 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-APP_NAME="qUnleashed"
-FILE_NAME="qunleashed"
+APP_NAME="qMomentum"
+FILE_NAME="qmomentum"
 # The asset version, which carries the channel suffix and build number on a
 # dev build so its filenames differ from the release of the same cycle.
 # Falls back to the numeric name, then to pubspec.
@@ -123,7 +123,7 @@ sips --setProperty format png --resampleHeightWidth 563 900 "$BACKGROUND_SOURCE"
   --out "$STAGING_DIR/.background/bg.png" >/dev/null
 
 cat > "$STAGING_DIR/readme.txt" <<'INSTRUCTIONS'
-qUnleashed for macOS
+qMomentum for macOS
 ====================
 
 This build is NOT signed with an Apple Developer ID and is NOT notarized by
@@ -134,7 +134,7 @@ does not mean the download failed.
 Clearing the quarantine flag is therefore required to run this build. Do it
 only for a DMG you downloaded yourself from the official releases page:
 
-  https://github.com/DarkFlippers/qUnleashed/releases
+  https://github.com/Combustion-Robotics/qMomentum/releases
 
 Every release also publishes a SHA256SUMS file. To check this DMG against it,
 put both in the same folder and run:
@@ -144,11 +144,11 @@ put both in the same folder and run:
 That confirms the download arrived intact. It is not a signature, so it says
 nothing about the release itself.
 
-1. Drag qUnleashed.app to the Applications folder.
+1. Drag qMomentum.app to the Applications folder.
 2. Open Terminal and run:
 
-   sudo xattr -dr com.apple.quarantine "/Applications/qUnleashed.app"
-   open "/Applications/qUnleashed.app"
+   sudo xattr -dr com.apple.quarantine "/Applications/qMomentum.app"
+   open "/Applications/qMomentum.app"
 
    Enter your macOS administrator password when prompted. Terminal does not
    display password characters while you type.
@@ -167,11 +167,11 @@ Full Disk Access does not grant administrator or sudo privileges. If your
 account is not an administrator or sudo is restricted by your organization,
 contact the Mac administrator.
 
-The xattr command removes only the quarantine attribute from qUnleashed. It
+The xattr command removes only the quarantine attribute from qMomentum. It
 does not disable Gatekeeper or other macOS security protections system-wide.
 
 
-qUnleashed для macOS
+qMomentum для macOS
 ====================
 
 Эта сборка НЕ подписана Apple Developer ID и НЕ прошла нотаризацию Apple.
@@ -182,7 +182,7 @@ macOS помещает её в карантин при загрузке и от�
 Поэтому для запуска этой сборки необходимо снять атрибут карантина. Делайте
 это только для DMG, который вы сами скачали со страницы официальных релизов:
 
-  https://github.com/DarkFlippers/qUnleashed/releases
+  https://github.com/Combustion-Robotics/qMomentum/releases
 
 К каждому релизу также публикуется файл SHA256SUMS. Чтобы сверить с ним этот
 DMG, поместите оба файла в одну папку и выполните:
@@ -192,11 +192,11 @@ DMG, поместите оба файла в одну папку и выполн
 Это подтверждает, что файл скачался без повреждений. Это не подпись, поэтому
 о самом релизе она ничего не говорит.
 
-1. Перетащите qUnleashed.app в папку Applications.
+1. Перетащите qMomentum.app в папку Applications.
 2. Запустите Terminal и выполните:
 
-   sudo xattr -dr com.apple.quarantine "/Applications/qUnleashed.app"
-   open "/Applications/qUnleashed.app"
+   sudo xattr -dr com.apple.quarantine "/Applications/qMomentum.app"
+   open "/Applications/qMomentum.app"
 
    Когда появится запрос, введите пароль администратора macOS. Во время ввода
    пароля Terminal не отображает символы.
@@ -216,7 +216,7 @@ DMG, поместите оба файла в одну папку и выполн
 ваша учетная запись не является администратором или sudo ограничен вашей
 организацией, обратитесь к администратору Mac.
 
-Команда xattr удаляет только атрибут карантина с qUnleashed. Она не отключает
+Команда xattr удаляет только атрибут карантина с qMomentum. Она не отключает
 Gatekeeper или другие механизмы безопасности macOS для всей системы.
 INSTRUCTIONS
 
@@ -308,7 +308,7 @@ on run (volumeName)
       end tell
       set background picture of opts to file ".background:bg.png"
 
-      set position of item "qUnleashed.app" to {210, 270}
+      set position of item "qMomentum.app" to {210, 270}
       set position of item "Applications" to {690, 270}
       set position of item "readme.txt" to {820, 80}
       close

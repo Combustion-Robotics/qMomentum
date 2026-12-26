@@ -259,7 +259,7 @@ class _Header extends StatelessWidget {
               // The name, not a sentence: drawn the same in every language,
               // in the lettering's own font.
               const Text(
-                'qUnleashed',
+                'qMomentum',
                 style: TextStyle(
                   fontFamily: 'GravityBold8',
                   fontSize: 34,

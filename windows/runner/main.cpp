@@ -33,8 +33,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   const std::optional<WindowPlacement> saved = LoadWindowPlacement();
   FlutterWindow window(project, saved && saved->maximized);
   const bool created =
-      saved ? window.Create(L"qUnleashed", saved->frame)
-            : window.Create(L"qUnleashed", Win32Window::Point(10, 10),
+      saved ? window.Create(L"qMomentum", saved->frame)
+            : window.Create(L"qMomentum", Win32Window::Point(10, 10),
                             Win32Window::Size(1280, 720));
   if (!created) {
     return EXIT_FAILURE;

@@ -7,5 +7,5 @@
     <!-- Not translated, in any language: it is the product's name. It is also
          not in translations/app_en.arb, which is why it is still written here
          rather than generated. -->
-    <string name="app_name">qUnleashed</string>
+    <string name="app_name">qMomentum</string>
 </resources>

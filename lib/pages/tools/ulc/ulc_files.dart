@@ -401,7 +401,7 @@ class UlcRestoreFile {
       ..writeln('Filetype: $filetype')
       ..writeln('Version: $version')
       ..writeln(
-        '# Recovered by qUnleashed. The firmware writes this key onto the card,',
+        '# Recovered by qMomentum. The firmware writes this key onto the card,',
       )
       ..writeln(
         '# proves it with an authentication, and only then deletes this file',

@@ -34,7 +34,7 @@ import 'view_size.dart';
 /// what these tests offer. Tests run as Android, where a link opened with
 /// `inApp: false` is offered as a menu naming it.
 const _releasePage =
-    'https://github.com/DarkFlippers/qUnleashed/releases/tag/dev';
+    'https://github.com/Combustion-Robotics/qMomentum/releases/tag/dev';
 
 void main() {
   late FakeReleaseServer server;
@@ -660,7 +660,7 @@ void main() {
           '## New in this build\n'
           '- Tools: **Recover the keys** (by @a | PR #1)\n'
           '\n'
-          '[All changes](https://github.com/DarkFlippers/qUnleashed/blob/abc1234/CHANGELOG.md)\n';
+          '[All changes](https://github.com/Combustion-Robotics/qMomentum/blob/abc1234/CHANGELOG.md)\n';
       // The shape of 0.16.0's notes, which run to 74 bullets.
       final long = [
         'version: 0.18.2 (109780)',

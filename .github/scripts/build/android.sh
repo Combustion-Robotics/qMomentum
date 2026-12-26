@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-APP_NAME="qunleashed"
+APP_NAME="qmomentum"
 
 # shellcheck source-path=SCRIPTDIR
 # shellcheck source=../android_abis.sh

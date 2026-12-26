@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RootDir = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..")).Path
-$AppName = "qunleashed"
+$AppName = "qmomentum"
 # The asset version, which carries the channel suffix and build number on a dev
 # build so its filenames differ from the release of the same cycle. Falls back
 # to the numeric name, then to pubspec.
@@ -186,7 +186,7 @@ try {
         "/DOutputDir=$TempDir" `
         "/DOutputBaseFilename=$SetupName" `
         "/DRepoRoot=$RootDir" `
-        (Join-Path $RootDir "windows\packaging\qunleashed.iss")
+        (Join-Path $RootDir "windows\packaging\qmomentum.iss")
     if ($LASTEXITCODE -ne 0) {
         throw "Inno Setup failed with exit code $LASTEXITCODE."
     }
@@ -200,7 +200,7 @@ try {
     # Sentry, not for a download, and they outweigh the thing being shipped.
     # The upload step runs after this script and reads the directory, not the
     # archive, so excluding them here costs nothing. The libraries and export
-    # files are for the linker, and nothing loads them. qunleashed.iss
+    # files are for the linker, and nothing loads them. qmomentum.iss
     # excludes the same three.
     #
     # `-Exclude` has to go on `Get-ChildItem`: `Compress-Archive` has no
@@ -246,9 +246,9 @@ try {
     # Properties, SmartScreen and winget's tooling see what the file is.
     @"
 using System.Reflection;
-[assembly: AssemblyTitle("qUnleashed")]
-[assembly: AssemblyProduct("qUnleashed")]
-[assembly: AssemblyCompany("DarkFlippers")]
+[assembly: AssemblyTitle("qMomentum")]
+[assembly: AssemblyProduct("qMomentum")]
+[assembly: AssemblyCompany("Combustion-Robotics")]
 [assembly: AssemblyVersion("$NumericName.0")]
 [assembly: AssemblyFileVersion("$NumericName.0")]
 [assembly: AssemblyInformationalVersion("$VersionName")]

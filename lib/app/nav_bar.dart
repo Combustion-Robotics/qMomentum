@@ -862,7 +862,7 @@ class _RailItemText extends StatelessWidget {
 /// Every string through here is chrome: a translated name, a group title, the
 /// app's name, one of the eight link states, which are translated constants
 /// too, or the update badge's status - a translated sentence around a
-/// qUnleashed release version from the update feed, or a download percentage.
+/// qMomentum release version from the update feed, or a download percentage.
 /// Not the Flipper's own name, which the device page shows and this bar does
 /// not. ADR 0013 §6.4.
 class _RailText extends StatelessWidget with VisibleSurface {

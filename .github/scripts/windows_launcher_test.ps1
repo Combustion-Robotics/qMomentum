@@ -11,7 +11,7 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 
 $Launcher = Join-Path $PSScriptRoot "..\..\windows\packaging\launcher.cs"
-$Work = Join-Path ([System.IO.Path]::GetTempPath()) "qunleashed-launcher-test-$PID"
+$Work = Join-Path ([System.IO.Path]::GetTempPath()) "qmomentum-launcher-test-$PID"
 $OldTemp = $env:TEMP, $env:TMP
 $Csc = "${env:SystemRoot}\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $script:Failed = 0
@@ -19,7 +19,7 @@ $script:Failed = 0
 function Assert-That($Holds, [string]$What) {
     if ($Holds) { Write-Host "ok    $What"; return }
     Write-Host "FAIL  $What"
-    Get-Content "$Work\temp\qunleashed-launch-error.txt" -ErrorAction SilentlyContinue | Write-Host
+    Get-Content "$Work\temp\qmomentum-launch-error.txt" -ErrorAction SilentlyContinue | Write-Host
     $script:Failed++
 }
 
@@ -41,7 +41,7 @@ function New-Download([string]$Path) {
 # somebody to close it, so it is stopped once it has written what the box says:
 # the answer is that text.
 function Start-Download([string]$Path = "$Work\download.exe", [string[]]$Arguments) {
-    $told = "$Work\temp\qunleashed-launch-error.txt"
+    $told = "$Work\temp\qmomentum-launch-error.txt"
     Remove-Item $told -ErrorAction SilentlyContinue
     $start = @{ FilePath = $Path; PassThru = $true; WindowStyle = "Hidden" }
     if ($Arguments) { $start.ArgumentList = $Arguments }
@@ -103,7 +103,7 @@ internal static class App
     }
 }
 '@ | Set-Content "$Work\app.cs" -Encoding ASCII
-    Invoke-Csc /target:winexe "/out:$Work\app\qunleashed.exe" "$Work\app.cs"
+    Invoke-Csc /target:winexe "/out:$Work\app\qmomentum.exe" "$Work\app.cs"
     [System.IO.File]::WriteAllText("$Work\app\flutter_windows.dll", "the engine")
     [System.IO.File]::WriteAllText("$Work\app\data\packages\deep\asset.txt", "an asset")
     [System.IO.File]::WriteAllText("$Work\app\empty.txt", "")
@@ -119,9 +119,9 @@ internal static class App
     $env:TEMP = $env:TMP = "$Work\temp"
 
     Assert-That ((Start-Download) -eq 0) "a first start unpacks the app and runs it"
-    $copy = (Get-ChildItem "$Work\temp" -Directory -Filter "qunleashed-self-*").FullName
+    $copy = (Get-ChildItem "$Work\temp" -Directory -Filter "qmomentum-self-*").FullName
     if (-not $copy) { throw "No unpacked copy to go on with." }
-    $list = "$copy\.qunleashed_payload_extracted"
+    $list = "$copy\.qmomentum_payload_extracted"
     Assert-That (-not (Test-Path "$copy\payload.zip")) "and leaves no ZIP behind"
 
     # A whole copy is not unpacked again: that would write the ZIP here.
@@ -172,13 +172,13 @@ internal static class App
     Assert-That ((Start-Download) -eq 0) "a repair that fails does not stop the app"
 
     # Windows takes this for the app, and refuses to start it.
-    $size = (Get-Item "$copy\qunleashed.exe").Length
-    Remove-Item "$copy\qunleashed.exe"
-    [System.IO.File]::WriteAllBytes("$copy\qunleashed.exe", [byte[]]::new($size))
+    $size = (Get-Item "$copy\qmomentum.exe").Length
+    Remove-Item "$copy\qmomentum.exe"
+    [System.IO.File]::WriteAllBytes("$copy\qmomentum.exe", [byte[]]::new($size))
     $told = Start-Download
     Assert-That ($told -match "Win32Exception" -and $told -notmatch "one_tool") "an app that Windows refuses is not put down to another file"
-    Remove-Item "$copy\qunleashed.exe"
-    Assert-That ((Start-Download) -match "qunleashed\.exe is missing or incomplete in [^']+'[^']+payload\.zip'") "one that is gone is named, with why it cannot be put back"
+    Remove-Item "$copy\qmomentum.exe"
+    Assert-That ((Start-Download) -match "qmomentum\.exe is missing or incomplete in [^']+'[^']+payload\.zip'") "one that is gone is named, with why it cannot be put back"
     Remove-Item "$copy\payload.zip"
 
     # Or only that one cannot.
@@ -215,7 +215,7 @@ internal static class App
     Add-Entry "empty.txt/refused"
     New-Download "$Work\refused.exe"
     Assert-That ((Start-Download "$Work\refused.exe") -eq 0) "a file refused at the first start does not stop it"
-    Assert-That (Select-String "$Work\temp\*\.qunleashed_payload_extracted" -Pattern "refused" -Quiet) "and stays listed, for the next start to try again"
+    Assert-That (Select-String "$Work\temp\*\.qmomentum_payload_extracted" -Pattern "refused" -Quiet) "and stays listed, for the next start to try again"
     [System.IO.File]::WriteAllText($ready, "")
     Assert-That ((Start-Download "$Work\refused.exe" $update) -eq 1) "but it does stop an update"
     Assert-That ((Get-Content $ready -Raw) -match "could not start the update window") "and the updating app is told"
@@ -237,9 +237,9 @@ internal static class App
     New-Download "$Work\taken_engine.exe"
     Assert-That ((Start-Download "$Work\taken_engine.exe") -match "flutter_windows\.dll is missing or incomplete in ") "one it needs is named in a box"
 
-    Add-Taken "qunleashed.exe"
+    Add-Taken "qmomentum.exe"
     New-Download "$Work\taken_app.exe"
-    Assert-That ((Start-Download "$Work\taken_app.exe") -match "qunleashed\.exe is missing or incomplete in ") "and so is the app itself"
+    Assert-That ((Start-Download "$Work\taken_app.exe") -match "qmomentum\.exe is missing or incomplete in ") "and so is the app itself"
 }
 finally {
     $env:TEMP, $env:TMP = $OldTemp

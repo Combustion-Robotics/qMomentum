@@ -20,7 +20,7 @@ const _placementHeader = 'windows/runner/window_placement.h';
 const _placementSource = 'windows/runner/window_placement.cpp';
 const _flutterWindow = 'windows/runner/flutter_window.cpp';
 const _runnerMain = 'windows/runner/main.cpp';
-const _installer = 'windows/packaging/qunleashed.iss';
+const _installer = 'windows/packaging/qmomentum.iss';
 const _setupWindow = 'lib/pages/windows_setup/setup_window.dart';
 const _macWindow = 'macos/Runner/MainFlutterWindow.swift';
 
@@ -165,7 +165,7 @@ void main() {
     final main = SourceCode(_runnerMain);
     main.at('LoadWindowPlacement()');
     main.at('FlutterWindow window(project, saved && saved->maximized)');
-    main.at('window.Create(L"qUnleashed", saved->frame)');
+    main.at('window.Create(L"qMomentum", saved->frame)');
   });
 
   test('only a window the user can resize is kept', () {

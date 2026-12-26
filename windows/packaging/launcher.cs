@@ -1,4 +1,4 @@
-// qUnleashed's one Windows download, `qunleashed_<version>_windows_x64.exe`:
+// qMomentum's one Windows download, `qmomentum_<version>_windows_x64.exe`:
 // this launcher, then Marker, then a ZIP of the app's bundle with the Inno
 // setup beside it as setup.exe. Built by .github/scripts/build/windows.ps1;
 // docs/adr/0018-windows-installer-and-app-updates.md has the decisions.
@@ -13,7 +13,7 @@
 // - With UpdateSwitch, the app's own update
 //   (lib/services/app_update/windows_installer.dart), it unpacks the app into
 //   a folder of its own and runs it, with the same arguments and %TEMP% as
-//   its working folder: the app opens its window at "Updating qUnleashed..."
+//   its working folder: the app opens its window at "Updating qMomentum..."
 //   and runs setup.exe from beside itself. The folder is removed once the app
 //   has exited.
 // - With anything else, it unpacks the app into %TEMP% once per download and
@@ -37,13 +37,13 @@ using System.Threading;
 
 internal static class Launcher
 {
-    private const string AppExe = "qunleashed.exe";
+    private const string AppExe = "qmomentum.exe";
     private const string SetupExe = "setup.exe";
 
     // Written once the app is unpacked, with the files that make it up: the
     // size and the name of each on a line of its own, and how many they are on
     // the last - so a list cut short is known for one.
-    private const string SentinelFile = ".qunleashed_payload_extracted";
+    private const string SentinelFile = ".qmomentum_payload_extracted";
     private const string PayloadFile = "payload.zip";
 
     // AppUpdateRequest.updateSwitch and readySwitch in
@@ -54,13 +54,13 @@ internal static class Launcher
     // Folders in %TEMP%: kDownloadAppTempPrefix and kDownloadSetupTempPrefix
     // in lib/services/storage/paths.dart, so "delete settings and cache"
     // takes them.
-    private const string AppTempPrefix = "qunleashed-self-";
-    private const string SetupTempPrefix = "qunleashed-setup-";
+    private const string AppTempPrefix = "qmomentum-self-";
+    private const string SetupTempPrefix = "qmomentum-setup-";
 
     // In %TEMP%, when the app could not be started, or ended with an error
     // while a file of it was missing. kLaunchErrorTempName in
     // lib/services/storage/paths.dart, so "delete settings and cache" takes it.
-    private const string LaunchErrorFile = "qunleashed-launch-error.txt";
+    private const string LaunchErrorFile = "qmomentum-launch-error.txt";
 
     // ERROR_DISK_FULL, as an IOException has it.
     private const int DiskFull = unchecked((int)0x80070070);
@@ -76,8 +76,8 @@ internal static class Launcher
     // that knows the setup's codes reads a launcher failure the same way.
     private const int SetupFailedToStart = 1;
 
-    // qunleashed.iss has the same, for the setup's own boxes.
-    private const string ReleasesUrl = "https://github.com/DarkFlippers/qUnleashed/releases";
+    // qmomentum.iss has the same, for the setup's own boxes.
+    private const string ReleasesUrl = "https://github.com/Combustion-Robotics/qMomentum/releases";
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern int MessageBox(IntPtr hWnd, string text, string caption, uint type);
@@ -259,7 +259,7 @@ internal static class Launcher
     // setup's [Code] makes the same call.
     private static void ReportSetupFailure(string[] args, Exception ex)
     {
-        string text = "The qUnleashed download could not start its setup: " + ex;
+        string text = "The qMomentum download could not start its setup: " + ex;
         Console.Error.WriteLine(text);
         bool relaunch = false;
         foreach (string arg in args)
@@ -282,7 +282,7 @@ internal static class Launcher
         }
         if (relaunch)
         {
-            MessageBox(IntPtr.Zero, text, "qUnleashed update failed", MbIconError);
+            MessageBox(IntPtr.Zero, text, "qMomentum update failed", MbIconError);
         }
     }
 
@@ -355,7 +355,7 @@ internal static class Launcher
         throw new FileNotFoundException(
             NameIn(missing) + " is missing or incomplete in " + workDir + "." +
             (failure == null ? "" : "\n\n" + failure.Message) +
-            "\n\nAn antivirus on this computer may have removed it. If so, allow qUnleashed there, then start it again.",
+            "\n\nAn antivirus on this computer may have removed it. If so, allow qMomentum there, then start it again.",
             failure);
     }
 
@@ -394,10 +394,10 @@ internal static class Launcher
         }
         MessageBox(
             IntPtr.Zero,
-            "qUnleashed could not be started, or ended with an error:\n\n" + ex.GetType().Name + ": " + ex.Message + saved +
+            "qMomentum could not be started, or ended with an error:\n\n" + ex.GetType().Name + ": " + ex.Message + saved +
             // Downloaded again, it would find the same folder.
             (ex is FileNotFoundException ? "" : "\n\nIf it happens again, download it again from " + ReleasesUrl),
-            "qUnleashed",
+            "qMomentum",
             MbIconError);
         return 1;
     }

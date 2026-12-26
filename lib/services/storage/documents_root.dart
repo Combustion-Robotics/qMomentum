@@ -11,7 +11,7 @@ import '../settings/persist.dart';
 import '../../components/path.dart';
 import 'permissions.dart';
 
-const String kAppDocumentsFolderName = 'qUnleashed';
+const String kAppDocumentsFolderName = 'qMomentum';
 
 /// Which candidate answered.
 ///
@@ -124,7 +124,7 @@ io.Directory? _debugDocumentsRoot;
 /// Points every app path at [dir], or back at the user's own folder for null.
 ///
 /// For tests. Without it a case that touches storage writes into the
-/// developer's actual `Documents/qUnleashed`, alongside their devices, and
+/// developer's actual `Documents/qMomentum`, alongside their devices, and
 /// leaves it there.
 ///
 /// Checked ahead of [resolveDocumentsRoot]'s memo. That ordering is no longer
@@ -239,7 +239,7 @@ Future<List<io.Directory>> _userDocumentsCandidates() async {
 ///
 /// Kept for the two callers that want the *place* and not the app's folder in
 /// it: the archive's legacy-folder migration, which looks for the lowercase
-/// `qunleashed` this app used to write, and `test/windows_documents_path_test`.
+/// `qmomentum` this app used to write, and `test/windows_documents_path_test`.
 /// Anything that is going to write a file wants [appDocumentsDirectory],
 /// which proves the folder before handing it over.
 Future<io.Directory> userDocumentsDirectory() async {
@@ -434,7 +434,7 @@ Future<io.Directory?> _applicationSupportDirectory() async {
   }
 }
 
-/// Every folder the app's own files could be in - the `qUnleashed` folder in
+/// Every folder the app's own files could be in - the `qMomentum` folder in
 /// the chosen folder, in each Documents folder, and in the support folder -
 /// whether or not it exists, and without creating one.
 ///
@@ -648,7 +648,7 @@ Future<io.Directory> appDocumentsDirectory() async {
 /// life of the install.
 ///
 /// [parent] is the folder the user chose; the app's own folder is created
-/// inside it, so what they see afterwards is a `qUnleashed` folder where they
+/// inside it, so what they see afterwards is a `qMomentum` folder where they
 /// put it rather than their choice being quietly renamed.
 ///
 /// Returns whether the choice was **persisted**. False means it applies to
@@ -771,7 +771,7 @@ class _DocumentsRootStore {
   Future<bool> choose(String path) async {
     chosen = path;
     return persistSetting(
-      'the folder qUnleashed keeps its files in',
+      'the folder qMomentum keeps its files in',
       (prefs) => prefs.setString(_chosenKey, path),
     );
   }
@@ -780,7 +780,7 @@ class _DocumentsRootStore {
   Future<void> markFallbackUsed() async {
     if (usedFallback) return;
     final persisted = await persistSetting(
-      'that qUnleashed is keeping its files outside Documents',
+      'that qMomentum is keeping its files outside Documents',
       (prefs) => prefs.setBool(_fallbackKey, true),
     );
     // Cached only when it stuck. Cached regardless, a refused write would stop
@@ -794,7 +794,7 @@ class _DocumentsRootStore {
   Future<void> forgetFallback() async {
     usedFallback = false;
     await persistSetting(
-      'that qUnleashed is no longer set up outside Documents',
+      'that qMomentum is no longer set up outside Documents',
       (prefs) => prefs.remove(_fallbackKey),
     );
   }

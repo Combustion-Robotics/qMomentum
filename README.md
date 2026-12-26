@@ -1,30 +1,42 @@
 <p align="center">
-  <img src="assets/img/firmware/cfw.png" alt="qUnleashed" width="96" height="96">
+  <img src="assets/img/firmware/mntm.png" alt="qMomentum" width="96" height="96">
 </p>
 
 <p align="center">
-  <strong>A Flutter companion app for Flipper Zero, built for Unleashed and other firmware.</strong>
+  <strong>A Flutter companion app for Flipper Zero, with Momentum, Unleashed and official firmware support.</strong>
   <br>
   BLE/USB connection, firmware updates and DFU repair, remote control, archive,
   file manager and a toolbox — one codebase, five platforms.
   <br>
-  <a href="https://q.unleashedflip.com/">q.unleashedflip.com</a>
+  A fork of <a href="https://github.com/DarkFlippers/qUnleashed">qUnleashed</a>.
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FDarkFlippers%2FqUnleashed%2Fmain%2Fpubspec.yaml&query=%24.version&label=version&color=4C8DFF">
+  <img alt="Version" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FCombustion-Robotics%2FqMomentum%2Fmain%2Fpubspec.yaml&query=%24.version&label=version&color=4C8DFF">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Multiplatform-02569B?logo=flutter&logoColor=white">
-  <img alt="Dart" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FDarkFlippers%2FqUnleashed%2Fmain%2Fpubspec.yaml&query=%24.environment.sdk&label=Dart%20SDK&color=0175C2&logo=dart">
+  <img alt="Dart" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FCombustion-Robotics%2FqMomentum%2Fmain%2Fpubspec.yaml&query=%24.environment.sdk&label=Dart%20SDK&color=0175C2&logo=dart">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-blue">
-  <img alt="License" src="https://img.shields.io/github/license/DarkFlippers/qUnleashed">
+  <img alt="License" src="https://img.shields.io/github/license/Combustion-Robotics/qMomentum">
 </p>
 
-`qUnleashed` is a Flutter companion app for **Flipper Zero**, written from scratch as an alternative to **[Flipper Android App](https://github.com/flipperdevices/Flipper-Android-App.git)** and tailored for custom firmware, first of all **[Unleashed firmware](https://github.com/DarkFlippers/unleashed-firmware.git)** by **[DarkFlippers](https://github.com/DarkFlippers)**. The app is optimized around Unleashed-specific workflows: tracking firmware releases, reading changelogs, downloading updates and installing them directly from the app, while also reworking and extending parts of the original Flipper app experience.
+`qMomentum` is a fork of **[qUnleashed](https://github.com/DarkFlippers/qUnleashed)** by **[DarkFlippers](https://github.com/DarkFlippers)** that adds **[Momentum firmware](https://github.com/Next-Flip/Momentum-Firmware)**:
 
-[![English Telegram Chat](https://img.shields.io/endpoint?color=neon&style=flat&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Fflipperzero_unofficial)](https://t.me/flipperzero_unofficial)
-[![Russian Telegram Chat](https://img.shields.io/endpoint?color=neon&style=flat&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Fflipperzero_unofficial_ru)](https://t.me/flipperzero_unofficial_ru)
-[![Ukraine Telegram Chat](https://img.shields.io/endpoint?color=neon&style=flat&url=https%3A%2F%2Ftg.sumanjay.workers.dev%2Fflipperzero_unofficial_ua)](https://t.me/flipperzero_unofficial_ua)
-[![Discord Server](https://img.shields.io/discord/937479784148115456?style=flat&logo=discord&label=Discord&color=%237289DA&link=https%3A%2F%2Fdiscord.unleashedflip.com%2F)](https://discord.unleashedflip.com)
+- **Install and update Momentum** from the firmware card, release and dev channels, with changelogs.
+- **A Momentum theme**, dark with the purple of its logo, which the app switches to when a Flipper running Momentum connects.
+- **Momentum as an SDK source** for building apps on a computer.
+
+Everything else comes from qUnleashed. qMomentum has its own name, app ID, icon and files folder (`Documents/qMomentum`), so both can be installed side by side. It is not made, endorsed or supported by the qUnleashed or DarkFlippers projects.
+
+This fork has no published builds yet, so build it from source for Android, Windows or Linux:
+
+```bash
+git clone --recurse-submodules https://github.com/Combustion-Robotics/qMomentum.git
+cd qMomentum
+.github/scripts/stub_firebase_config.sh
+flutter run
+```
+
+The stub stands in for the Firebase configuration, so a build made this way gets no push notifications. iOS and macOS builds also need a `GoogleService-Info.plist` of your own in `ios/Runner` or `macos/Runner`.
 
 ## Supported systems
 
@@ -52,13 +64,13 @@ Each release has four Linux downloads per architecture, `x64` or `arm64`:
 
 | | |
 |---|---|
-| Ubuntu, Debian, Mint | `sudo apt install ./qunleashed_<version>_linux_x64.deb` |
-| Fedora | `sudo dnf install ./qunleashed_<version>_linux_x64.rpm` |
-| openSUSE | `sudo zypper install --allow-unsigned-rpm ./qunleashed_<version>_linux_x64.rpm` |
-| Arch | `sudo pacman -U ./qunleashed_<version>_linux_x64.pkg.tar.zst` |
-| Anything else | `chmod +x qunleashed_<version>_linux_x64.AppImage`, then run it |
+| Ubuntu, Debian, Mint | `sudo apt install ./qmomentum_<version>_linux_x64.deb` |
+| Fedora | `sudo dnf install ./qmomentum_<version>_linux_x64.rpm` |
+| openSUSE | `sudo zypper install --allow-unsigned-rpm ./qmomentum_<version>_linux_x64.rpm` |
+| Arch | `sudo pacman -U ./qmomentum_<version>_linux_x64.pkg.tar.zst` |
+| Anything else | `chmod +x qmomentum_<version>_linux_x64.AppImage`, then run it |
 
-The .deb, the .rpm and the Arch package add qUnleashed to the app menu with
+The .deb, the .rpm and the Arch package add qMomentum to the app menu with
 its icon, pull in what it needs, and let you open a Flipper Zero over USB
 without joining a group. On Arch, Bluetooth also needs its service running:
 `sudo systemctl enable --now bluetooth`.
@@ -73,19 +85,19 @@ the `arm64` files.
 
 ## Features
 
-qUnleashed keeps the familiar companion-app workflows from the original Flipper Android App and extends them for custom firmware: USB support on mobile **and** desktop, firmware repair from DFU mode, phone GPS/internet sharing, a stronger local archive and a bigger toolbox.
+qMomentum keeps the familiar companion-app workflows from the original Flipper Android App and extends them for custom firmware: USB support on mobile **and** desktop, firmware repair from DFU mode, phone GPS/internet sharing, a stronger local archive and a bigger toolbox.
 
 ### Connection
 
-- **BLE and USB on every platform that allows it.** qUnleashed connects to Flipper Zero over BLE on all supported platforms, and over a USB serial cable on **Android, Windows, macOS and Linux** (iOS is BLE-only — Apple does not expose USB serial to apps). Both transports drive the same app surface: device info, archive sync, file manager, apps, remote control and CLI.
+- **BLE and USB on every platform that allows it.** qMomentum connects to Flipper Zero over BLE on all supported platforms, and over a USB serial cable on **Android, Windows, macOS and Linux** (iOS is BLE-only — Apple does not expose USB serial to apps). Both transports drive the same app surface: device info, archive sync, file manager, apps, remote control and CLI.
 - **Multiple devices.** The app remembers known Flippers, keeps warm sessions for them, switches between devices instantly and reconnects automatically (a plugged-in USB device takes priority over the last BLE one).
 - **Reliable background link.** On Android a foreground service keeps the BLE connection alive while the app is in the background.
 
 ### Firmware
 
-- **Updater.** Firmware-centric for Unleashed: release/dev channel tracking with changelogs, downloads and in-app install, including Unleashed variants (base, extra apps, compact). Momentum and official firmware channels are supported as well.
-- **Repair from DFU mode.** If the firmware is broken, qUnleashed can fully re-flash the device over USB in DFU/recovery mode — core firmware, radio stack and FUS handling — mirroring qFlipper's Full Repair flow.
-- **Release notifications.** Optional push notifications for new Unleashed and official firmware releases, with a separate opt-in for dev-channel builds.
+- **Updater.** Release/dev channel tracking with changelogs, downloads and in-app install, including Unleashed variants (base, extra apps, compact). Momentum and official firmware channels work the same way.
+- **Repair from DFU mode.** If the firmware is broken, qMomentum can fully re-flash the device over USB in DFU/recovery mode — core firmware, radio stack and FUS handling — mirroring qFlipper's Full Repair flow.
+- **Release notifications.** Optional push notifications for new Unleashed and official firmware releases, with a separate opt-in for dev-channel builds. Momentum releases are not covered: the notifications come from qUnleashed's server.
 
 ### Device
 
@@ -116,21 +128,13 @@ qUnleashed keeps the familiar companion-app workflows from the original Flipper 
 
 ## Translations
 
-The app is translated on Crowdin. **Do not edit `translations/app_*.arb` by hand** — English is the only exception, because it is the source every other language is translated from.
+The translations come from qUnleashed's Crowdin project, which this fork is not connected to. Edit `translations/app_*.arb` here directly.
 
-Crowdin exports each language file whole, so an edit made here is not merged with the next sync, it is reverted by it. That has already cost one manual repair of the Russian translation.
-
-- **To correct or add a translation**, work in Crowdin. It reaches this repository automatically, in a pull request opened by the sync.
-- **To add or change an English string**, edit `translations/app_en.arb`. It is uploaded to Crowdin when the change lands on `main`, and translators see it from there.
-- **To have a new language enabled**, open an issue asking for it. Enabling a language is done in Crowdin; once it has translations, the sync adds `translations/app_<code>.arb` on its own and the app offers the locale. The repository needs nothing further: the picker reads the language's own name from `languageName`, which a translator writes in Crowdin like any other string. A language that skips it is listed by its code, and `translation_completeness_test` says so.
-
-A CI check enforces all of this, so a pull request that edits a translated file fails rather than being merged and quietly undone.
-
-[`docs/translating.md`](docs/translating.md) is the translator's half of this: placeholders and plural forms, the terms that stay in Latin script, and `languageName`, which is the one string whose translation is the name of the translator's own language. Point a new translator at that rather than at this section.
+[`docs/translating.md`](docs/translating.md) covers placeholders, plural forms and the terms that stay in Latin script.
 
 ### Writing strings
 
-- Keep product names untranslated: **qUnleashed**, **Flipper**, **Flipper Zero**, and protocol names such as Sub-GHz, NFC, RFID, iButton.
+- Keep product names untranslated: **qMomentum**, **Flipper**, **Flipper Zero**, and protocol names such as Sub-GHz, NFC, RFID, iButton.
 - After adding or removing a key, or changing its placeholders, run `dart run tool/app_text.dart` and commit the file it writes, or `app_text_test` fails. It is the list of the app's own texts, which a screen recording shows while everything else is masked.
 - A number placeholder (`int`, `num`, `double`) puts its message on that list, whatever the number is. One that says something about the user or a tag - a card number, a counter, a coordinate - has to be a `String`, which keeps the message masked.
 - Give every new key an `@key` description saying where it appears and, for a bare word, whether it is a verb or a noun. Translators see only the string and that description.

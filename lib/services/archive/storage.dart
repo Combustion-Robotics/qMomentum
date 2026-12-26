@@ -97,13 +97,13 @@ class ArchiveStorage {
     final candidates = <io.File>[
       io.File(
         pathJoin([
-          (await legacyApplicationDocumentsDirectory(['qunleashed', 'archive']))
+          (await legacyApplicationDocumentsDirectory(['qmomentum', 'archive']))
               .path,
           '.last_device',
         ]),
       ),
-      io.File(pathJoin([docs.path, 'qunleashed', 'archive', '.last_device'])),
-      io.File(pathJoin([docs.path, 'qUnleashed', 'archive', '.last_device'])),
+      io.File(pathJoin([docs.path, 'qmomentum', 'archive', '.last_device'])),
+      io.File(pathJoin([docs.path, 'qMomentum', 'archive', '.last_device'])),
       io.File(pathJoin([(await appDocumentsDirectory()).path, '.last_device'])),
     ];
     for (final file in candidates) {
@@ -138,16 +138,16 @@ class ArchiveStorage {
     if (currentName.isEmpty) return;
     final root = await resolveRootDir();
     await _migrateLegacyRoot(
-      await legacyApplicationDocumentsDirectory(['qunleashed', 'archive']),
+      await legacyApplicationDocumentsDirectory(['qmomentum', 'archive']),
       currentName,
     );
     final docs = await userDocumentsDirectory();
     await _migrateLegacyRoot(
-      io.Directory(pathJoin([docs.path, 'qunleashed', 'archive'])),
+      io.Directory(pathJoin([docs.path, 'qmomentum', 'archive'])),
       currentName,
     );
     await _migrateLegacyRoot(
-      io.Directory(pathJoin([docs.path, 'qUnleashed', 'archive'])),
+      io.Directory(pathJoin([docs.path, 'qMomentum', 'archive'])),
       currentName,
     );
     await _migrateLegacyRoot(await appDocumentsDirectory(), currentName);

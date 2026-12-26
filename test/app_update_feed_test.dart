@@ -14,9 +14,9 @@ final _c = 'c' * 64;
 /// A `SHA256SUMS` the way `checksums.sh` writes it: `sha256sum -b`, so a `*`
 /// before every name, one line per asset of every platform.
 String _sums(String version, {bool windows = true}) => [
-  '$_c *qunleashed_${version}_android_universal.apk',
-  if (windows) '$_b *qunleashed_${version}_windows_x64.exe',
-  '$_c *qunleashed_${version}_macos_universal.dmg',
+  '$_c *qmomentum_${version}_android_universal.apk',
+  if (windows) '$_b *qmomentum_${version}_windows_x64.exe',
+  '$_c *qmomentum_${version}_macos_universal.dmg',
 ].join('\n');
 
 void main() {
@@ -111,7 +111,7 @@ void main() {
     test('finds the Windows download, and its version', () {
       final download = ReleaseManifest.parse(_sums('0.18.2-dev.109780'))
           .download!;
-      expect(download.name, 'qunleashed_0.18.2-dev.109780_windows_x64.exe');
+      expect(download.name, 'qmomentum_0.18.2-dev.109780_windows_x64.exe');
       // Lower-cased, so a comparison with a computed digest is exact.
       expect(download.sha256, 'b' * 64);
       expect(download.version, const AppVersion(0, 18, 2, devBuild: 109780));
@@ -125,7 +125,7 @@ void main() {
 
     test('reads text-mode lines and Windows line endings too', () {
       final manifest = ReleaseManifest.parse(
-        '$_b  qunleashed_0.18.2_windows_x64.exe\r\n',
+        '$_b  qmomentum_0.18.2_windows_x64.exe\r\n',
       );
       expect(manifest.download!.version, const AppVersion(0, 18, 2));
     });
@@ -162,14 +162,14 @@ void main() {
 
     test('another Windows name is news only with no download beside it', () {
       // The 0.18 releases: the download, and a raw ZIP beside it.
-      final zip = '$_c *qunleashed_0.18.1_windows_x64_raw.zip';
+      final zip = '$_c *qmomentum_0.18.1_windows_x64_raw.zip';
       var manifest = ReleaseManifest.parse('${_sums('0.18.1')}\n$zip');
       expect(manifest.download!.version, const AppVersion(0, 18, 1));
       expect(manifest.skipped, isEmpty);
 
       // A rename this build was not taught. Read as no download, it would
       // be "nothing newer" with nothing in the log.
-      final renamed = '$_b *qunleashed_0.19.1_windows_x64_setup.exe';
+      final renamed = '$_b *qmomentum_0.19.1_windows_x64_setup.exe';
       manifest = ReleaseManifest.parse(
         '${_sums('0.19.1', windows: false)}\n$renamed',
       );
@@ -208,7 +208,7 @@ void main() {
       final (_, stable) = await readNotes(notes, listed: notes);
       expect(
         stable.single.toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/RELEASE_NOTES.md',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/RELEASE_NOTES.md',
       );
       final (_, dev) = await readNotes(
         notes,
@@ -217,7 +217,7 @@ void main() {
       );
       expect(
         dev.single.toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/download/dev/RELEASE_NOTES.md',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/download/dev/RELEASE_NOTES.md',
       );
     });
 
@@ -256,7 +256,7 @@ void main() {
           '## New in this build\n'
           '- Tools: **Something new** (by @a | PR #1)\n'
           '\n'
-          '[All changes](https://github.com/DarkFlippers/qUnleashed/blob/cc002794/CHANGELOG.md)\n';
+          '[All changes](https://github.com/Combustion-Robotics/qMomentum/blob/cc002794/CHANGELOG.md)\n';
       final (text, _) = await readNotes(
         dev,
         listed: dev,
@@ -372,11 +372,11 @@ void main() {
     test('reads each track from its fixed-name SHA256SUMS, not the API', () {
       expect(
         ReleaseFeed.manifestUrl(ReleaseTrack.stable).toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/SHA256SUMS',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/SHA256SUMS',
       );
       expect(
         ReleaseFeed.manifestUrl(ReleaseTrack.dev).toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/download/dev/SHA256SUMS',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/download/dev/SHA256SUMS',
       );
     });
 
@@ -387,20 +387,20 @@ void main() {
         final stable = (await feed.read(ReleaseTrack.stable)).candidate!;
         expect(
           stable.downloadUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/qunleashed_0.18.2_windows_x64.exe',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/qmomentum_0.18.2_windows_x64.exe',
         );
         expect(
           stable.pageUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/latest',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/latest',
         );
         final dev = (await feed.read(ReleaseTrack.dev)).candidate!;
         expect(
           dev.downloadUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/download/dev/qunleashed_0.18.2_windows_x64.exe',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/download/dev/qmomentum_0.18.2_windows_x64.exe',
         );
         expect(
           dev.pageUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/tag/dev',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/tag/dev',
         );
       },
     );

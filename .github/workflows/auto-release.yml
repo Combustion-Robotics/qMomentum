@@ -232,7 +232,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: release-assets-android
-          path: dist/qunleashed_*_android_*.apk
+          path: dist/qmomentum_*_android_*.apk
           if-no-files-found: error
           retention-days: ${{ env.ASSET_RETENTION }}
 
@@ -250,7 +250,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: play-bundle-android
-          path: dist/qunleashed_*_android.aab
+          path: dist/qmomentum_*_android.aab
           if-no-files-found: error
           retention-days: ${{ env.ASSET_RETENTION }}
           # An `.aab` is already a deflated zip, so the action's default
@@ -397,10 +397,10 @@ jobs:
         with:
           name: release-assets-linux-${{ matrix.arch }}
           path: |
-            dist/qunleashed_*_linux_${{ matrix.arch }}.deb
-            dist/qunleashed_*_linux_${{ matrix.arch }}.rpm
-            dist/qunleashed_*_linux_${{ matrix.arch }}.pkg.tar.zst
-            dist/qunleashed_*_linux_${{ matrix.arch }}.AppImage
+            dist/qmomentum_*_linux_${{ matrix.arch }}.deb
+            dist/qmomentum_*_linux_${{ matrix.arch }}.rpm
+            dist/qmomentum_*_linux_${{ matrix.arch }}.pkg.tar.zst
+            dist/qmomentum_*_linux_${{ matrix.arch }}.AppImage
           if-no-files-found: error
           retention-days: ${{ env.ASSET_RETENTION }}
           # All four are compressed already, so level 0, as for the .aab.
@@ -515,7 +515,7 @@ jobs:
         with:
           name: release-assets-windows
           path: |
-            dist/qunleashed_*_windows_x64.exe
+            dist/qmomentum_*_windows_x64.exe
           if-no-files-found: error
           retention-days: ${{ env.ASSET_RETENTION }}
 
@@ -688,8 +688,8 @@ jobs:
         with:
           name: release-assets-macos
           path: |
-            dist/qunleashed_*_macos_*.dmg
-            dist/qunleashed_*_ios_*.ipa
+            dist/qmomentum_*_macos_*.dmg
+            dist/qmomentum_*_ios_*.ipa
           if-no-files-found: error
           retention-days: ${{ env.ASSET_RETENTION }}
 
@@ -838,7 +838,7 @@ jobs:
               # list would reach back to the last stable release.
               echo "generate_notes=false"
               echo "topic=app_dev"
-              echo "title=New qUnleashed app dev build"
+              echo "title=New qMomentum app dev build"
               echo "body=$body"
             } >> "$GITHUB_OUTPUT"
           else
@@ -855,7 +855,7 @@ jobs:
               echo "make_latest=true"
               echo "generate_notes=false"
               echo "topic=app_release"
-              echo "title=New qUnleashed app released"
+              echo "title=New qMomentum app released"
               echo "body=$body"
             } >> "$GITHUB_OUTPUT"
           fi
@@ -950,14 +950,14 @@ jobs:
           fail_on_unmatched_files: true
           overwrite_files: true
           files: |
-            dist/qunleashed_*_android_*.apk
-            dist/qunleashed_*_ios_*.ipa
-            dist/qunleashed_*_linux_*.deb
-            dist/qunleashed_*_linux_*.rpm
-            dist/qunleashed_*_linux_*.pkg.tar.zst
-            dist/qunleashed_*_linux_*.AppImage
-            dist/qunleashed_*_macos_*.dmg
-            dist/qunleashed_*_windows_x64.exe
+            dist/qmomentum_*_android_*.apk
+            dist/qmomentum_*_ios_*.ipa
+            dist/qmomentum_*_linux_*.deb
+            dist/qmomentum_*_linux_*.rpm
+            dist/qmomentum_*_linux_*.pkg.tar.zst
+            dist/qmomentum_*_linux_*.AppImage
+            dist/qmomentum_*_macos_*.dmg
+            dist/qmomentum_*_windows_x64.exe
             dist/RELEASE_NOTES.md
             dist/SHA256SUMS
 

@@ -1,4 +1,4 @@
-; qUnleashed for Windows, installed for the current user.
+; qMomentum for Windows, installed for the current user.
 ;
 ; Built by .github/scripts/build/windows.ps1, which passes every define below
 ; and ships the result inside the one Windows download as setup.exe. Started
@@ -16,7 +16,7 @@
 ;   silently with no elevation prompt. {autopf} resolves to
 ;   %LOCALAPPDATA%\Programs for such an install.
 ; - The app updates itself by starting the newer download with --update,
-;   which opens the app's window at "Updating qUnleashed..."; that window runs
+;   which opens the app's window at "Updating qMomentum..."; that window runs
 ;   this setup with /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ;   /CLOSEAPPLICATIONS /WAITPID=<the app's pid> /RELAUNCH=1 /LOG=<file>, and
 ;   the app closes once the window is up.
@@ -52,7 +52,7 @@
 ; from a portable one. Only an installed copy can update itself in place; a
 ; portable one is sent to the download page instead. Keep the name in step with
 ; `WindowsInstaller.markerName`.
-#define MarkerName ".qunleashed-installation"
+#define MarkerName ".qmomentum-installation"
 
 ; `x64compatible` below is new in Inno Setup 6.3; an older compiler stops at
 ; it with an error that does not say why.
@@ -64,13 +64,13 @@
 ; DeinitializeSetup checks both before it starts the app after an update, so a
 ; Flutter release that moved the snapshot would have every update report a
 ; copy that cannot start - the build stops here instead.
-#define AppExe "qunleashed.exe"
+#define AppExe "qmomentum.exe"
 #define AotSnapshot "data\app.so"
 #if !FileExists(AddBackslash(SourceDir) + AotSnapshot)
   #error SourceDir has no data\app.so, which windows/runner/main.cpp loads and DeinitializeSetup checks for; if Flutter moved it, change AotSnapshot
 #endif
 
-#define ReleasesUrl "https://github.com/DarkFlippers/qUnleashed/releases"
+#define ReleasesUrl "https://github.com/Combustion-Robotics/qMomentum/releases"
 
 ; What the app is started with to open its uninstall window, to name the file
 ; it deletes once that window is up, and to name this uninstaller - which is
@@ -82,19 +82,19 @@
 #define UninstallerSwitch "--uninstaller"
 
 [Setup]
-AppId={{99F01904-4626-4F6C-8C8B-59D47FD05AF7}
-AppName=qUnleashed
+AppId={{57DEB2E1-8655-4451-8B3A-EAC6A2DF72B5}
+AppName=qMomentum
 AppVersion={#AppVersion}
-AppVerName=qUnleashed {#AppVersion}
-AppPublisher=DarkFlippers
-AppPublisherURL=https://q.unleashedflip.com/
-AppSupportURL=https://github.com/DarkFlippers/qUnleashed/issues
+AppVerName=qMomentum {#AppVersion}
+AppPublisher=Combustion-Robotics
+AppPublisherURL=https://github.com/Combustion-Robotics/qMomentum
+AppSupportURL=https://github.com/Combustion-Robotics/qMomentum/issues
 AppUpdatesURL={#ReleasesUrl}
 VersionInfoVersion={#NumericVersion}
-VersionInfoProductName=qUnleashed
-VersionInfoDescription=qUnleashed Setup
-DefaultDirName={autopf}\qUnleashed
-DefaultGroupName=qUnleashed
+VersionInfoProductName=qMomentum
+VersionInfoDescription=qMomentum Setup
+DefaultDirName={autopf}\qMomentum
+DefaultGroupName=qMomentum
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -103,7 +103,7 @@ OutputDir={#OutputDir}
 OutputBaseFilename={#OutputBaseFilename}
 SetupIconFile={#RepoRoot}\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
-UninstallDisplayName=qUnleashed
+UninstallDisplayName=qMomentum
 LicenseFile={#RepoRoot}\LICENSE
 Compression=lzma2/max
 SolidCompression=yes
@@ -163,17 +163,17 @@ Source: "{#SourceDir}\*"; Excludes: "*.pdb,*.lib,*.exp"; DestDir: "{app}"; Flags
 Source: "{#RepoRoot}\windows\packaging\installation-marker.txt"; DestDir: "{app}"; DestName: "{#MarkerName}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\qUnleashed"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\qUnleashed"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\qMomentum"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\qMomentum"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
 ; The checkbox at the end of an interactive install. The app's own update
 ; starts the app from DeinitializeSetup instead, which says why.
-Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,qUnleashed}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,qMomentum}"; Flags: nowait postinstall skipifsilent
 
 [CustomMessages]
-UpdateDidNotFinish=The qUnleashed update did not finish, and qUnleashed could not be started again.%n%nWhat the setup did is in:%n%1%n%nThe latest version can be downloaded from {#ReleasesUrl}
-UpdateDidNotStart=qUnleashed was updated, but could not be started.%n%nWhat the setup did is in:%n%1%n%nTry the Start menu entry. If it does not start either, the latest version can be downloaded from {#ReleasesUrl}
+UpdateDidNotFinish=The qMomentum update did not finish, and qMomentum could not be started again.%n%nWhat the setup did is in:%n%1%n%nThe latest version can be downloaded from {#ReleasesUrl}
+UpdateDidNotStart=qMomentum was updated, but could not be started.%n%nWhat the setup did is in:%n%1%n%nTry the Start menu entry. If it does not start either, the latest version can be downloaded from {#ReleasesUrl}
 
 [Code]
 const
@@ -337,7 +337,7 @@ begin
     Log(Format('No whole copy in "%s" to ask; uninstalling here', [App]));
     Exit;
   end;
-  Ready := AddBackslash(GetTempDir) + Format('qunleashed-uninstall-window-%d', [GetCurrentProcessId]);
+  Ready := AddBackslash(GetTempDir) + Format('qmomentum-uninstall-window-%d', [GetCurrentProcessId]);
   if not SaveStringToFile(Ready, '', False) then
   begin
     Log(Format('Could not create "%s" for the app''s uninstall window; uninstalling here', [Ready]));
@@ -425,14 +425,14 @@ begin
   // And the window's size and place, which the runner keeps in the registry
   // rather than anywhere the list could name (windows/runner/window_placement.h).
   // test/window_placement_guard_test.dart holds this key to the runner's.
-  if RegKeyExists(HKEY_CURRENT_USER, 'Software\com.darkflippers\qUnleashed\Window') then
+  if RegKeyExists(HKEY_CURRENT_USER, 'Software\com.combustionrobotics\qMomentum\Window') then
   begin
-    if RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\com.darkflippers\qUnleashed\Window') then
+    if RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\com.combustionrobotics\qMomentum\Window') then
       Log('DELETEDATA: deleted the window placement')
     else
       Log('DELETEDATA: the window placement could not be deleted');
-    RegDeleteKeyIfEmpty(HKEY_CURRENT_USER, 'Software\com.darkflippers\qUnleashed');
-    RegDeleteKeyIfEmpty(HKEY_CURRENT_USER, 'Software\com.darkflippers');
+    RegDeleteKeyIfEmpty(HKEY_CURRENT_USER, 'Software\com.combustionrobotics\qMomentum');
+    RegDeleteKeyIfEmpty(HKEY_CURRENT_USER, 'Software\com.combustionrobotics');
   end
   else
     Log('DELETEDATA: no window placement kept');

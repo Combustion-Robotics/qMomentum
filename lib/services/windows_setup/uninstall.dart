@@ -17,7 +17,7 @@ import 'switches.dart';
 /// window's size and place go too, but they are in the registry, where no
 /// path in this list can name them: the uninstaller deletes that key itself
 /// whenever it is given a list it can read (`DeleteAppData` in
-/// `windows/packaging/qunleashed.iss`).
+/// `windows/packaging/qmomentum.iss`).
 ///
 /// Never the user's own files. The app keeps them in a folder named
 /// [kAppDocumentsFolderName] wherever they go - Documents, a folder the user
@@ -79,7 +79,7 @@ Future<List<String>> appDataToDelete({
 }
 
 /// [path] in one spelling: forward slashes, one at a time and none at the
-/// end, no case. A folder picked as `D:\x\` reaches here as `D:\x\\qUnleashed`.
+/// end, no case. A folder picked as `D:\x\` reaches here as `D:\x\\qMomentum`.
 String _comparable(String path) {
   var p = path.replaceAll(RegExp(r'[\\/]+'), '/').toLowerCase();
   if (p.length > 1 && p.endsWith('/')) p = p.substring(0, p.length - 1);
@@ -126,7 +126,7 @@ enum UninstallStep {
 /// Inno Setup's uninstaller, started from Windows, starts the installed copy
 /// with [uninstallSwitch], [readySwitch] and [uninstallerSwitch], waits for
 /// the window to delete [readySwitch]'s file, and ends (`InitializeUninstall`
-/// in `windows/packaging/qunleashed.iss`). This asks
+/// in `windows/packaging/qmomentum.iss`). This asks
 /// whether the data goes too, runs that uninstaller again with `/FROMAPP=1`,
 /// which it then carries out itself, and ends this process: the uninstaller
 /// waits for it (`/WAITPID`), because nothing it holds open can be removed.
@@ -152,19 +152,19 @@ class WindowsUninstallController extends ChangeNotifier {
            : UninstallStep.confirm;
 
   /// What the uninstaller starts the app with to open this window.
-  /// `UninstallSwitch` in qunleashed.iss is the same, which a test holds.
+  /// `UninstallSwitch` in qmomentum.iss is the same, which a test holds.
   static const String uninstallSwitch = '--uninstall';
 
   /// `--uninstaller=<path>`: the uninstaller that started this, to run again.
   /// Named by itself rather than looked for: in a folder another Inno setup
   /// used first, it is `unins001.exe` or later, and `unins000.exe` there is
-  /// the other program's. `UninstallerSwitch` in qunleashed.iss, held by a
+  /// the other program's. `UninstallerSwitch` in qmomentum.iss, held by a
   /// test.
   static const String uninstallerSwitch = '--uninstaller';
 
   /// In the temporary folder: the uninstaller's log, and the list of what to
   /// delete. Not in [kAppTempNames], so the list is not on itself.
-  static const String workDirectoryName = 'qunleashed-uninstall';
+  static const String workDirectoryName = 'qmomentum-uninstall';
   static const String logName = 'uninstall.log';
   static const String deleteListName = 'delete.txt';
 

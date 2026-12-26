@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>qUnleashed shows your position on the map of your saved Flipper Zero files, so you can see which of them were recorded nearby.</string>
+	<string>qMomentum shows your position on the map of your saved Flipper Zero files, so you can see which of them were recorded nearby.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>qUnleashed keeps sending your location to Flipper apps that request GPS while the app is in the background.</string>
+	<string>qMomentum keeps sending your location to Flipper apps that request GPS while the app is in the background.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>qUnleashed uses Bluetooth to connect to your Flipper Zero, read and transfer its files, install firmware and apps, and control it remotely.</string>
+	<string>qMomentum uses Bluetooth to connect to your Flipper Zero, read and transfer its files, install firmware and apps, and control it remotely.</string>
 	<!-- A declaration to Apple, not a build setting. docs/releasing.md,
 	     "The export-compliance declaration", holds what it rests on and
 	     what would force it to change. -->
@@ -18,7 +18,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>qUnleashed</string>
+	<string>qMomentum</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -26,7 +26,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>qUnleashed</string>
+	<string>qMomentum</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

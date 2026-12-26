@@ -101,7 +101,7 @@ void main() {
   test('falls back when the platform answers with nothing at all', () async {
     // Not the same as null, which path_provider turns into a throw. An empty
     // string comes back as `Directory('')`, and `appDocumentsDirectory`
-    // would then build `qUnleashed` relative to the process's working
+    // would then build `qMomentum` relative to the process's working
     // directory - the app writing the user's keys beside its own executable.
     PathProviderPlatform.instance = _Documents('');
 

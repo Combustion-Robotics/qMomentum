@@ -5,7 +5,7 @@
 // the app working on the three installs in QUNLEASHED-5. That trade is silent,
 // and silence is the failure CLAUDE.md puts first: the user's keys, dumps and
 // IR library are somewhere they did not put them, every other sentence in the
-// app says `Documents/qUnleashed`, and nothing would otherwise connect the
+// app says `Documents/qMomentum`, and nothing would otherwise connect the
 // two. `StorageRootNotice`'s own doc has the rest of that argument.
 //
 // So the notice has to appear for exactly one state and stay out of the way of
@@ -273,7 +273,7 @@ void main() {
   ) async {
     // The pick is *stored*, not proven. A read-only drive, an ACL the picker
     // was happy with, or a share that dropped in between leaves the chain
-    // falling through - and announcing the resolution read "qUnleashed will
+    // falling through - and announcing the resolution read "qMomentum will
     // keep its files in ...\AppData\..." in green, naming a folder the user
     // had not chosen, with the notice they had just tried to clear still
     // underneath it.
@@ -424,7 +424,7 @@ void main() {
       );
     });
 
-    expect(stub.title, 'Choose where qUnleashed keeps its files');
+    expect(stub.title, 'Choose where qMomentum keeps its files');
     final prefs = await SharedPreferences.getInstance();
     expect(
       prefs.getString('picker_last_storage_root'),

@@ -72,7 +72,7 @@ class RemoteBuildService {
 
   static final RemoteBuildService instance = RemoteBuildService._();
 
-  static const String userAgent = 'qUnleashed';
+  static const String userAgent = 'qMomentum';
   static const String _clientIdPrefsKey = 'remote_build_client_id';
 
   final String serverUrl;

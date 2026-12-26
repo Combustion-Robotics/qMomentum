@@ -965,7 +965,7 @@ class LinkService extends ChangeNotifier {
   }
 
   /// Android handed the app the cable on [deviceNode]: the user confirmed the
-  /// system's "Open qUnleashed?" dialog for it, which also grants the USB
+  /// system's "Open qMomentum?" dialog for it, which also grants the USB
   /// permission.
   ///
   /// With the app running, the attach broadcast has usually started an

@@ -12,7 +12,7 @@ import 'dart:io';
 /// app, which then closes for its update. Either gives up by deleting it
 /// first, so a window that finds it gone closes again - and the uninstaller
 /// then uninstalls by itself, so a copy too broken to open the window can
-/// still be removed. `ReadySwitch` in qunleashed.iss and in launcher.cs,
+/// still be removed. `ReadySwitch` in qmomentum.iss and in launcher.cs,
 /// held by tests.
 const String readySwitch = '--ready';
 
@@ -60,7 +60,7 @@ String? switchValue(List<String> args, String name) {
 }
 
 /// What the app's own update starts the new download with, so that it opens
-/// its window at "Updating qUnleashed…" and runs the setup from there:
+/// its window at "Updating qMomentum…" and runs the setup from there:
 /// [toArgs] in the app (`WindowsInstaller.install`), [tryParse] in the window
 /// (`lib/main.dart`).
 ///

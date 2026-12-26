@@ -18,7 +18,7 @@ final _payloadSha = sha256.convert(_payload).toString();
 ReleaseCandidate _release({String? sha}) => ReleaseCandidate(
   track: ReleaseTrack.stable,
   download: ReleaseAsset.tryParse(
-    'qunleashed_0.18.3_windows_x64.exe',
+    'qmomentum_0.18.3_windows_x64.exe',
     sha ?? _payloadSha,
   )!,
 );
@@ -65,8 +65,7 @@ void main() {
     Duration windowWait = const Duration(seconds: 5),
     String attempt = '7',
   }) => WindowsInstaller(
-    executablePath:
-        exe ?? '${root.path}${Platform.pathSeparator}qunleashed.exe',
+    executablePath: exe ?? '${root.path}${Platform.pathSeparator}qmomentum.exe',
     workDirectory: () async => work,
     processId: 4242,
     windowWait: windowWait,
@@ -124,11 +123,11 @@ void main() {
       expect(launching, ['launching']);
       expect(
         downloaded.toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/qunleashed_0.18.3_windows_x64.exe',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/qmomentum_0.18.3_windows_x64.exe',
       );
       expect(
         startedExe,
-        '${work.path}${Platform.pathSeparator}7-qunleashed_0.18.3_windows_x64.exe',
+        '${work.path}${Platform.pathSeparator}7-qmomentum_0.18.3_windows_x64.exe',
       );
       final request = AppUpdateRequest.tryParse(startedArgs)!;
       expect(request.appPid, 4242);
@@ -466,9 +465,9 @@ void main() {
   });
 
   group('the setup script', () {
-    // windows/packaging/qunleashed.iss runs in no test and no PR job, so what
+    // windows/packaging/qmomentum.iss runs in no test and no PR job, so what
     // the two halves must agree on is checked here, from the Dart side.
-    final iss = File('windows/packaging/qunleashed.iss').readAsStringSync();
+    final iss = File('windows/packaging/qmomentum.iss').readAsStringSync();
 
     test('puts down the marker the app looks for', () {
       expect(
@@ -508,7 +507,7 @@ void main() {
   group('removeOldDownloads', () {
     test('removes installers, and keeps the log and ready files', () async {
       await work.create(recursive: true);
-      final old = File('${work.path}${sep}qunleashed_0.18.2_windows_x64.exe');
+      final old = File('${work.path}${sep}qmomentum_0.18.2_windows_x64.exe');
       final waitedOn = File(
         '${work.path}$sep${WindowsInstaller.readyNameOf('1')}',
       );

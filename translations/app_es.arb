@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "qUnleashed",
+  "appTitle": "qMomentum",
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and at the top of the side bar of a wide window. Product name, keep untranslated."
   },
@@ -385,7 +385,7 @@
   "@pushAppReleases": {
     "description": "Toggle: notify about new stable versions of this app."
   },
-  "pushAppReleasesSubtitle": "Nuevas versiones de la aplicación qUnleashed.",
+  "pushAppReleasesSubtitle": "Nuevas versiones de la aplicación qMomentum.",
   "@pushAppReleasesSubtitle": {
     "description": "Explanation under the App releases toggle."
   },
@@ -526,7 +526,7 @@
   "@storageRootElsewhereTitle": {
     "description": "Heading of the notice on Settings - Storage shown when the app could not create its folder in the user's Documents folder and is keeping files somewhere else. Says where the files are, not which system call failed."
   },
-  "storageRootElsewhereBody": "qUnleashed no pudo usar la carpeta Documents al configurarse, así que guarda sus claves, sus dumps y su biblioteca de mandos en {folder}. Puede elegir otra carpeta.",
+  "storageRootElsewhereBody": "qMomentum no pudo usar la carpeta Documents al configurarse, así que guarda sus claves, sus dumps y su biblioteca de mandos en {folder}. Puede elegir otra carpeta.",
   "@storageRootElsewhereBody": {
     "description": "Body of that notice. The reassurance is the point - the files exist and are reachable, just not where the rest of the app's text says. TRANSLATORS: {folder} is a literal filesystem path and is not translated. Past tense is deliberate: once the app is set up outside Documents it stays there on purpose and stops checking Documents at all, so a present-tense 'cannot be used' would be false the moment the Documents folder came back - and would send the user to check a folder that is fine. Do not mention permissions either: there is none to grant here.",
     "placeholders": {
@@ -535,7 +535,7 @@
       }
     }
   },
-  "storageRootPickRefused": "qUnleashed no pudo crear su carpeta en {folder}, así que sus archivos se quedan donde estaban. Pruebe otra carpeta, o una en la que sepa que se puede escribir.",
+  "storageRootPickRefused": "qMomentum no pudo crear su carpeta en {folder}, así que sus archivos se quedan donde estaban. Pruebe otra carpeta, o una en la que sepa que se puede escribir.",
   "@storageRootPickRefused": {
     "description": "Shown when the folder the user picked was stored but then would not hold the app's folder - a read-only drive, a share that dropped, a folder the picker accepted and the system refuses. Without it the app announced whichever folder it fell back to as if that were the user's choice. TRANSLATORS: {folder} is a literal filesystem path.",
     "placeholders": {
@@ -544,7 +544,7 @@
       }
     }
   },
-  "storageRootChangedForNow": "qUnleashed guardará sus archivos en {folder} hasta que cierre la aplicación: no se pudo guardar esta elección. Los archivos ya guardados se quedan donde están.",
+  "storageRootChangedForNow": "qMomentum guardará sus archivos en {folder} hasta que cierre la aplicación: no se pudo guardar esta elección. Los archivos ya guardados se quedan donde están.",
   "@storageRootChangedForNow": {
     "description": "Shown instead of storageRootChanged when the choice applied but could not be written to the settings store, so the next launch will not remember it. Saying 'everywhere' there would leave the user's newest keys in a folder the app has forgotten. TRANSLATORS: {folder} is a literal filesystem path.",
     "placeholders": {
@@ -557,11 +557,11 @@
   "@storageRootChoose": {
     "description": "Button on that notice. Opens the system folder picker."
   },
-  "storageRootPickTitle": "Elija dónde guarda qUnleashed sus archivos",
+  "storageRootPickTitle": "Elija dónde guarda qMomentum sus archivos",
   "@storageRootPickTitle": {
     "description": "Title of the system folder picker opened by that button. Desktop only - Android and iOS pickers drop a title."
   },
-  "storageRootChanged": "qUnleashed guardará sus archivos en {folder}. Los archivos ya guardados se quedan donde están; reinicie la aplicación para usar la nueva carpeta en todas partes.",
+  "storageRootChanged": "qMomentum guardará sus archivos en {folder}. Los archivos ya guardados se quedan donde están; reinicie la aplicación para usar la nueva carpeta en todas partes.",
   "@storageRootChanged": {
     "description": "Confirmation after the user picks a folder. Both halves are deliberate: nothing is moved, and screens already open still hold the old path until a restart. TRANSLATORS: {folder} is a literal filesystem path.",
     "placeholders": {
@@ -1439,7 +1439,7 @@
   "@connectSessionLimitTitle": {
     "description": "Title of the connection error when the app already holds as many links as it can."
   },
-  "fmConnectSessionLimitBody": "qUnleashed mantiene conectados como mucho {count} Flipper a la vez. Desconecte uno de ellos en la lista y vuelva a conectarse.",
+  "fmConnectSessionLimitBody": "qMomentum mantiene conectados como mucho {count} Flipper a la vez. Desconecte uno de ellos en la lista y vuelva a conectarse.",
   "@fmConnectSessionLimitBody": {
     "description": "Body of the session limit error. Distinct from the too many devices error, which is the system pairing limit: this one is the app's own cap and is fixed in the picker rather than in system settings.",
     "placeholders": {
@@ -2309,7 +2309,7 @@
       }
     }
   },
-  "fwuDescServerUnreadable": "No se pudo leer la lista de versiones del servidor de actualizaciones. Actualizar qUnleashed puede solucionarlo.",
+  "fwuDescServerUnreadable": "No se pudo leer la lista de versiones del servidor de actualizaciones. Actualizar qMomentum puede solucionarlo.",
   "@fwuDescServerUnreadable": {
     "description": "Explanation when the update server answered, but with a list of firmware versions this version of the app cannot read - usually because the list changed format or moved. Shown under CAN''T CHECK, with a link offering to install from a .tgz file instead, or under NO UPDATE when the version shown comes from a list fetched earlier. Retrying does not help, so none is offered."
   },
@@ -3256,7 +3256,7 @@
   "@toolAboutSubtitle": {
     "description": "Explanation of the about entry in the tools list."
   },
-  "appVersionLine": "qUnleashed para {platform} v{version}{suffix}",
+  "appVersionLine": "qMomentum para {platform} v{version}{suffix}",
   "@appVersionLine": {
     "description": "Version line at the bottom of the tools screen; tapping it copies the whole line. {platform} is the OS name. {version} is the version with its channel suffix, like '0.15.0-dev'. {suffix} is the build number and short commit in brackets, like ' (108080 · abc1234)'. Neither {version} nor {suffix} is translated.",
     "placeholders": {
@@ -7563,17 +7563,17 @@
   "@permissionStorageTitle": {
     "description": "Title of the dialog that explains what storage access is for, shown before the system settings screen opens."
   },
-  "permissionStorageWhy": "qUnleashed guarda sus claves, sus dumps y su biblioteca de mandos en Documents/qUnleashed, para que un gestor de archivos pueda llegar a ellos y usted pueda hacer copias de seguridad por su cuenta.",
+  "permissionStorageWhy": "qMomentum guarda sus claves, sus dumps y su biblioteca de mandos en Documents/qMomentum, para que un gestor de archivos pueda llegar a ellos y usted pueda hacer copias de seguridad por su cuenta.",
   "@permissionStorageWhy": {
-    "description": "Why the app wants access to shared storage. TRANSLATORS: 'Documents/qUnleashed' is a literal folder path and is not translated. 'dumps' are saved copies of NFC/RFID card contents."
+    "description": "Why the app wants access to shared storage. TRANSLATORS: 'Documents/qMomentum' is a literal folder path and is not translated. 'dumps' are saved copies of NFC/RFID card contents."
   },
   "permissionStorageStepsTitle": "Android pregunta en su propia pantalla",
   "@permissionStorageStepsTitle": {
     "description": "Heading above the three steps. Warns the user that what opens next is a system screen listing every installed app, not a simple yes/no prompt."
   },
-  "permissionStorageStepFind": "Busque qUnleashed en la lista",
+  "permissionStorageStepFind": "Busque qMomentum en la lista",
   "@permissionStorageStepFind": {
-    "description": "First step on the Android all-files-access settings screen. TRANSLATORS: qUnleashed is the app name and is not translated."
+    "description": "First step on the Android all-files-access settings screen. TRANSLATORS: qMomentum is the app name and is not translated."
   },
   "permissionStorageStepAllow": "Active «Permitir acceso para administrar todos los archivos»",
   "@permissionStorageStepAllow": {
@@ -7591,9 +7591,9 @@
   "@permissionStorageDeniedTitle": {
     "description": "Heading of the notice shown where a denied storage permission has consequences. Says what is out of reach rather than naming the permission."
   },
-  "permissionStorageDeniedIrLibrary": "Puede que su biblioteca ya esté en Documents/qUnleashed, pero esta aplicación no puede leer la carpeta, así que no lo sabe.",
+  "permissionStorageDeniedIrLibrary": "Puede que su biblioteca ya esté en Documents/qMomentum, pero esta aplicación no puede leer la carpeta, así que no lo sabe.",
   "@permissionStorageDeniedIrLibrary": {
-    "description": "Body of the storage notice in the infrared library dialog. The specific harm: the dialog offers to download a library that is already on disk, because the listing is refused. TRANSLATORS: 'Documents/qUnleashed' is a literal folder path."
+    "description": "Body of the storage notice in the infrared library dialog. The specific harm: the dialog offers to download a library that is already on disk, because the listing is refused. TRANSLATORS: 'Documents/qMomentum' is a literal folder path."
   },
   "permissionStorageDeniedIrStillWorks": "Explorar su Flipper y enviar archivos siguen funcionando: solo la copia de este teléfono queda fuera de alcance.",
   "@permissionStorageDeniedIrStillWorks": {
@@ -7623,21 +7623,21 @@
   "@permissionBluetoothBlockedTitle": {
     "description": "Title of the blocking screen on iOS, where a refused Bluetooth permission leaves the app with no way to reach a Flipper at all."
   },
-  "permissionBluetoothBlockedBody": "qUnleashed llega a su Flipper por Bluetooth. El iPhone no tiene opción USB, así que no hay nada que mostrar hasta que se permita el acceso.",
+  "permissionBluetoothBlockedBody": "qMomentum llega a su Flipper por Bluetooth. El iPhone no tiene opción USB, así que no hay nada que mostrar hasta que se permita el acceso.",
   "@permissionBluetoothBlockedBody": {
-    "description": "Body of the iOS blocking screen. TRANSLATORS: qUnleashed is the app name and is not translated."
+    "description": "Body of the iOS blocking screen. TRANSLATORS: qMomentum is the app name and is not translated."
   },
-  "permissionBluetoothBlockedHint": "Ajustes > qUnleashed > Bluetooth",
+  "permissionBluetoothBlockedHint": "Ajustes > qMomentum > Bluetooth",
   "@permissionBluetoothBlockedHint": {
-    "description": "Where the switch is, so the user does not hunt for it. TRANSLATORS: please use the names iOS itself uses for these screens in this language. qUnleashed is the app name and is not translated."
+    "description": "Where the switch is, so the user does not hunt for it. TRANSLATORS: please use the names iOS itself uses for these screens in this language. qMomentum is the app name and is not translated."
   },
   "permissionPushDeniedTitle": "Las notificaciones están desactivadas",
   "@permissionPushDeniedTitle": {
     "description": "Heading on Settings - Push when the notification permission was refused. Replaces 'This build is not signed for push', which asserted the wrong cause."
   },
-  "permissionPushDeniedBody": "Las notificaciones están desactivadas para qUnleashed, así que nada de aquí puede llegarle. Todo lo demás funciona como siempre.",
+  "permissionPushDeniedBody": "Las notificaciones están desactivadas para qMomentum, así que nada de aquí puede llegarle. Todo lo demás funciona como siempre.",
   "@permissionPushDeniedBody": {
-    "description": "Body of the push notice. TRANSLATORS: qUnleashed is the app name and is not translated."
+    "description": "Body of the push notice. TRANSLATORS: qMomentum is the app name and is not translated."
   },
   "permissionPushTurnOn": "Activar",
   "@permissionPushTurnOn": {
@@ -7663,9 +7663,9 @@
   "@irSearchPartial": {
     "description": "Shown under infrared search results when one or more folders failed to list. Before this, a failure mid-search silently pruned a subtree and the short result was presented as complete."
   },
-  "permissionSettingsOpenFailed": "No se pudieron abrir los ajustes del sistema. Abra Ajustes, busque qUnleashed y cámbielo allí.",
+  "permissionSettingsOpenFailed": "No se pudieron abrir los ajustes del sistema. Abra Ajustes, busque qMomentum y cámbielo allí.",
   "@permissionSettingsOpenFailed": {
-    "description": "Shown when the button on a permission notice could not launch the system settings screen. Tells the user how to get there by hand, because on a non-dismissible notice that button is the only way forward. TRANSLATORS: qUnleashed is the app name and is not translated."
+    "description": "Shown when the button on a permission notice could not launch the system settings screen. Tells the user how to get there by hand, because on a non-dismissible notice that button is the only way forward. TRANSLATORS: qMomentum is the app name and is not translated."
   },
   "toolUlcRecovery": "Recuperación de claves Ultralight-C",
   "@toolUlcRecovery": {
@@ -8022,7 +8022,7 @@
       }
     }
   },
-  "appUpdateInstalling": "Instalando. qUnleashed se cerrará y se volverá a abrir solo.",
+  "appUpdateInstalling": "Instalando. qMomentum se cerrará y se volverá a abrir solo.",
   "@appUpdateInstalling": {
     "description": "Status on the App updates screen and in the update prompt, and beside the side bar's update button - drawn there while the side bar shows names, cut after two lines, and its tooltip otherwise; a screen reader reads it either way - once the update has been downloaded and started: the app waits for the update's own window, then closes for it."
   },
@@ -8034,7 +8034,7 @@
   "@appUpdateIncomplete": {
     "description": "Status on the App updates screen and in the update prompt when a check found nothing newer but could not read every release it looks at. Most often the Development release, which is replaced on every change and missing for a few minutes each time, or longer when publishing it failed; also shown when the user pressed Update and restart in that window and the build on offer had been taken down."
   },
-  "appUpdatePortableNote": "Esta copia funciona sin instalarse, así que no puede actualizarse sola. Descargue la nueva versión desde la página de la versión y, al abrirla, elija «Instalar»: a partir de entonces qUnleashed se actualiza en un solo paso.",
+  "appUpdatePortableNote": "Esta copia funciona sin instalarse, así que no puede actualizarse sola. Descargue la nueva versión desde la página de la versión y, al abrirla, elija «Instalar»: a partir de entonces qMomentum se actualiza en un solo paso.",
   "@appUpdatePortableNote": {
     "description": "Note on the App updates screen and in the update prompt when an update is available but this copy was started with 'Just run' rather than installed, so it can only be downloaded by hand. 'Install' is the button the Windows download shows when opened (windowsSetupInstall)."
   },
@@ -8050,7 +8050,7 @@
   "@appUpdateStopsTitle": {
     "description": "Title of the question asked after the user pressed Update and restart while the app is busy with the Flipper: the app closes for the update, which would end what it is doing. Under it is appUpdateStopsBody and a list of what would stop."
   },
-  "appUpdateStopsBody": "qUnleashed se cierra para actualizarse, lo que detiene:",
+  "appUpdateStopsBody": "qMomentum se cierra para actualizarse, lo que detiene:",
   "@appUpdateStopsBody": {
     "description": "Above a bulleted list of what the app is doing with the Flipper, each item one of the appUpdateStops... names, in the question asked before an update closes the app."
   },
@@ -8095,23 +8095,23 @@
   "@appUpdatePromptSettings": {
     "description": "Button in the update prompt, opened from the side bar, that closes the prompt and opens the App updates screen, where the update channel is chosen."
   },
-  "windowsSetupInstallTitle": "Instalar qUnleashed",
+  "windowsSetupInstallTitle": "Instalar qMomentum",
   "@windowsSetupInstallTitle": {
-    "description": "Title of the small window the Windows download opens when qUnleashed is not installed yet. The user chooses between installing it and running it once without installing. Windows only."
+    "description": "Title of the small window the Windows download opens when qMomentum is not installed yet. The user chooses between installing it and running it once without installing. Windows only."
   },
-  "windowsSetupInstallBody": "Una vez instalado, qUnleashed tiene una entrada en el menú Inicio y se mantiene actualizado solo. También puede ejecutarlo desde esta descarga sin instalar nada.",
+  "windowsSetupInstallBody": "Una vez instalado, qMomentum tiene una entrada en el menú Inicio y se mantiene actualizado solo. También puede ejecutarlo desde esta descarga sin instalar nada.",
   "@windowsSetupInstallBody": {
-    "description": "Text under the title of the Windows download's first window when qUnleashed is not installed yet. Explains what installing gives, and that the other choice runs the app without installing it. Windows only."
+    "description": "Text under the title of the Windows download's first window when qMomentum is not installed yet. Explains what installing gives, and that the other choice runs the app without installing it. Windows only."
   },
   "windowsSetupInstall": "Instalar",
   "@windowsSetupInstall": {
-    "description": "Main button of the Windows download's first window: installs qUnleashed for this user. Windows only."
+    "description": "Main button of the Windows download's first window: installs qMomentum for this user. Windows only."
   },
-  "windowsSetupUpdateTitle": "Actualizar qUnleashed",
+  "windowsSetupUpdateTitle": "Actualizar qMomentum",
   "@windowsSetupUpdateTitle": {
-    "description": "Title of the Windows download's first window when qUnleashed is already installed in an older version, or in one that cannot be compared with this one. Windows only."
+    "description": "Title of the Windows download's first window when qMomentum is already installed in an older version, or in one that cannot be compared with this one. Windows only."
   },
-  "windowsSetupUpdateBody": "qUnleashed {installed} está instalado. ¿Actualizarlo a esta versión? Si está abierto, primero se cerrará.",
+  "windowsSetupUpdateBody": "qMomentum {installed} está instalado. ¿Actualizarlo a esta versión? Si está abierto, primero se cerrará.",
   "@windowsSetupUpdateBody": {
     "description": "Text under the title of the Windows download's first window when an older version is installed, or one whose version cannot be compared with this one. {installed} is the installed version, like '0.18.2' or '0.18.2-dev · 109780', and is not translated. Updating closes the installed app if it is running.",
     "placeholders": {
@@ -8120,29 +8120,29 @@
       }
     }
   },
-  "windowsSetupUpdateBodyUnknownVersion": "qUnleashed está instalado. ¿Actualizarlo a esta versión? Si está abierto, primero se cerrará.",
+  "windowsSetupUpdateBodyUnknownVersion": "qMomentum está instalado. ¿Actualizarlo a esta versión? Si está abierto, primero se cerrará.",
   "@windowsSetupUpdateBodyUnknownVersion": {
-    "description": "Text under the title of the Windows download's first window when qUnleashed is installed but its version cannot be read. The same as windowsSetupUpdateBody without the version. Updating closes the installed app if it is running. Windows only."
+    "description": "Text under the title of the Windows download's first window when qMomentum is installed but its version cannot be read. The same as windowsSetupUpdateBody without the version. Updating closes the installed app if it is running. Windows only."
   },
   "windowsSetupUpdate": "Actualizar",
   "@windowsSetupUpdate": {
     "description": "Main button of the Windows download's first window when an older version is installed, or one whose version cannot be compared with this one: replaces it with this version. Windows only."
   },
-  "windowsSetupRepairTitle": "No se pudo iniciar qUnleashed",
+  "windowsSetupRepairTitle": "No se pudo iniciar qMomentum",
   "@windowsSetupRepairTitle": {
-    "description": "Title of the Windows download's first window when qUnleashed is installed in this version or a newer one, but that copy will not start: a file it needs is missing, or Windows refused to start it when 'Open qUnleashed' was pressed. Windows only."
+    "description": "Title of the Windows download's first window when qMomentum is installed in this version or a newer one, but that copy will not start: a file it needs is missing, or Windows refused to start it when 'Open qMomentum' was pressed. Windows only."
   },
   "windowsSetupRepairBody": "La copia instalada no se inició. ¿Instalar esta versión encima? Sus archivos guardados y sus ajustes se conservan. El error:",
   "@windowsSetupRepairBody": {
-    "description": "Text in the Windows download's first window when the installed qUnleashed, in this version or a newer one, will not start: the window found a file it needs missing when it opened, before anything tried to start it, or 'Open qUnleashed' found it missing or Windows refused to start it. 'This version' is the download's own, shown above, and may be older than the installed one. The reason follows below, untranslated: the system's own error, partly in English, or an English line naming a file of the app that is missing. Windows only."
+    "description": "Text in the Windows download's first window when the installed qMomentum, in this version or a newer one, will not start: the window found a file it needs missing when it opened, before anything tried to start it, or 'Open qMomentum' found it missing or Windows refused to start it. 'This version' is the download's own, shown above, and may be older than the installed one. The reason follows below, untranslated: the system's own error, partly in English, or an English line naming a file of the app that is missing. Windows only."
   },
   "windowsSetupReinstall": "Reinstalar",
   "@windowsSetupReinstall": {
-    "description": "Button of the Windows download's first window when qUnleashed is installed in this version or a newer one: beside 'Open qUnleashed', or alone as the main button when that copy will not start. Installs the download's version over it, closing it first if it is open. Windows only."
+    "description": "Button of the Windows download's first window when qMomentum is installed in this version or a newer one: beside 'Open qMomentum', or alone as the main button when that copy will not start. Installs the download's version over it, closing it first if it is open. Windows only."
   },
-  "windowsSetupInstalledTitle": "qUnleashed ya está instalado",
+  "windowsSetupInstalledTitle": "qMomentum ya está instalado",
   "@windowsSetupInstalledTitle": {
-    "description": "Title of the Windows download's first window when qUnleashed is already installed in the download's own version or a newer one. The window offers to open the installed app, to reinstall, or to run the download without installing. Windows only."
+    "description": "Title of the Windows download's first window when qMomentum is already installed in the download's own version or a newer one. The window offers to open the installed app, to reinstall, or to run the download without installing. Windows only."
   },
   "windowsSetupInstalledBody": "Esta versión, {installed}, está instalada. Ábrala, o reinstálela si no funciona como debería: si está abierta, primero se cerrará. Sus archivos guardados y sus ajustes se conservan.",
   "@windowsSetupInstalledBody": {
@@ -8153,7 +8153,7 @@
       }
     }
   },
-  "windowsSetupInstalledNewerBody": "Está instalado qUnleashed {installed}, más reciente que esta descarga. Ábralo, o reinstale para sustituirlo por esta versión: si está abierto, primero se cerrará. Sus archivos guardados y sus ajustes se conservan.",
+  "windowsSetupInstalledNewerBody": "Está instalado qMomentum {installed}, más reciente que esta descarga. Ábralo, o reinstale para sustituirlo por esta versión: si está abierto, primero se cerrará. Sus archivos guardados y sus ajustes se conservan.",
   "@windowsSetupInstalledNewerBody": {
     "description": "Text under windowsSetupInstalledTitle when the installed version is newer than the download's own. {installed} is the installed version, like '0.18.2' or '0.18.2-dev · 109780', and is not translated. 'This version' is the download's own, shown above. Reinstalling closes the installed app if it is running. Windows only.",
     "placeholders": {
@@ -8170,19 +8170,19 @@
   "@windowsSetupJustRun": {
     "description": "Button in the Windows download's first window that starts the app from the download without installing it, for this start only: the download asks again the next time it is opened. Windows only."
   },
-  "windowsSetupInstalling": "Instalando qUnleashed…",
+  "windowsSetupInstalling": "Instalando qMomentum…",
   "@windowsSetupInstalling": {
-    "description": "Title of the Windows download's window while it installs qUnleashed, which takes a few seconds. Windows only."
+    "description": "Title of the Windows download's window while it installs qMomentum, which takes a few seconds. Windows only."
   },
-  "windowsSetupUpdating": "Actualizando qUnleashed…",
+  "windowsSetupUpdating": "Actualizando qMomentum…",
   "@windowsSetupUpdating": {
     "description": "Title of the Windows download's window while it replaces the installed version with this one, which takes a few seconds. Windows only."
   },
-  "windowsSetupUpdatingBody": "qUnleashed se volverá a abrir solo cuando termine la actualización.",
+  "windowsSetupUpdatingBody": "qMomentum se volverá a abrir solo cuando termine la actualización.",
   "@windowsSetupUpdatingBody": {
     "description": "Under a progress bar in the small window that appears after the user chose to update the app from inside it: the app has closed, and the installer starts it again once it has finished. Windows only."
   },
-  "windowsSetupReadyTitle": "qUnleashed está instalado",
+  "windowsSetupReadyTitle": "qMomentum está instalado",
   "@windowsSetupReadyTitle": {
     "description": "Title of the Windows download's window once installing or updating has finished. Windows only."
   },
@@ -8190,13 +8190,13 @@
   "@windowsSetupReadyBody": {
     "description": "Text under the title of the Windows download's window once installing or updating has finished. Windows only."
   },
-  "windowsSetupOpen": "Abrir qUnleashed",
+  "windowsSetupOpen": "Abrir qMomentum",
   "@windowsSetupOpen": {
-    "description": "Main button of the Windows download's window once installing has finished, or when qUnleashed is already installed in this version or a newer one: starts the installed app and closes this window. Windows only."
+    "description": "Main button of the Windows download's window once installing has finished, or when qMomentum is already installed in this version or a newer one: starts the installed app and closes this window. Windows only."
   },
   "windowsSetupFailedTitle": "La instalación no terminó",
   "@windowsSetupFailedTitle": {
-    "description": "Title of the Windows download's window when installing or updating failed, including when the setup reported success but 'Open qUnleashed' then found the installed app missing a file it needs - the text under it then says it was installed. Windows only."
+    "description": "Title of the Windows download's window when installing or updating failed, including when the setup reported success but 'Open qMomentum' then found the installed app missing a file it needs - the text under it then says it was installed. Windows only."
   },
   "windowsSetupFailedCode": "El instalador se detuvo con el código {code}. Final de su registro:",
   "@windowsSetupFailedCode": {
@@ -8211,23 +8211,23 @@
   "@windowsSetupFailedBody": {
     "description": "Text in the Windows download's window when installing failed without an exit code: the setup could not start, or Windows' record of what it installed could not be read. The error follows below, untranslated: the system's own message, partly in English. Windows only."
   },
-  "windowsSetupFailedNoCopy": "El instalador terminó, pero qUnleashed no está instalado. Final de su registro:",
+  "windowsSetupFailedNoCopy": "El instalador terminó, pero qMomentum no está instalado. Final de su registro:",
   "@windowsSetupFailedNoCopy": {
     "description": "Text in the Windows download's window when the setup reported success but no installed copy was found afterwards. The end of the setup's log, in English, follows below. Windows only."
   },
   "windowsSetupOpenFailed": "No se pudo iniciar desde aquí. Pruebe su entrada en el menú Inicio. El error:",
   "@windowsSetupOpenFailed": {
-    "description": "Text under windowsSetupReadyTitle ('qUnleashed is installed'), after installing has finished, when Windows would not start the installed app from the 'Open qUnleashed' button. Not shown on the first window, which says windowsSetupRepairBody instead. The error follows below, untranslated: the system's own message, partly in English. Windows only."
+    "description": "Text under windowsSetupReadyTitle ('qMomentum is installed'), after installing has finished, when Windows would not start the installed app from the 'Open qMomentum' button. Not shown on the first window, which says windowsSetupRepairBody instead. The error follows below, untranslated: the system's own message, partly in English. Windows only."
   },
-  "windowsSetupFailedMissingFile": "qUnleashed se instaló, pero falta un archivo que necesita — puede que lo haya eliminado un antivirus. «Reintentar» lo vuelve a instalar.",
+  "windowsSetupFailedMissingFile": "qMomentum se instaló, pero falta un archivo que necesita — puede que lo haya eliminado un antivirus. «Reintentar» lo vuelve a instalar.",
   "@windowsSetupFailedMissingFile": {
-    "description": "Text in the Windows download's window, under 'Installing did not finish', when the 'Open qUnleashed' button found the installed app missing a file it cannot start without. 'Retry' is the button beside it. Below it, untranslated: an English line naming the missing file. Windows only."
+    "description": "Text in the Windows download's window, under 'Installing did not finish', when the 'Open qMomentum' button found the installed app missing a file it cannot start without. 'Retry' is the button beside it. Below it, untranslated: an English line naming the missing file. Windows only."
   },
-  "windowsUninstallTitle": "Desinstalar qUnleashed",
+  "windowsUninstallTitle": "Desinstalar qMomentum",
   "@windowsUninstallTitle": {
-    "description": "Title of the window qUnleashed opens when it is uninstalled from Windows Settings or the Control Panel. Windows only."
+    "description": "Title of the window qMomentum opens when it is uninstalled from Windows Settings or the Control Panel. Windows only."
   },
-  "windowsUninstallBody": "qUnleashed y su entrada en el menú Inicio se quitan de este equipo. Si qUnleashed está abierto en otra ventana, ciérrelo primero.",
+  "windowsUninstallBody": "qMomentum y su entrada en el menú Inicio se quitan de este equipo. Si qMomentum está abierto en otra ventana, ciérrelo primero.",
   "@windowsUninstallBody": {
     "description": "Text in the uninstall window, above the choice to delete the app's data too. Windows only."
   },
@@ -8235,7 +8235,7 @@
   "@windowsUninstallDeleteData": {
     "description": "Checkbox in the uninstall window, off by default: whether the app's settings and cached downloads are deleted with it. Windows only."
   },
-  "windowsUninstallKeepsFiles": "Los archivos que guardó con qUnleashed, como dumps y claves, se quedan donde están.",
+  "windowsUninstallKeepsFiles": "Los archivos que guardó con qMomentum, como dumps y claves, se quedan donde están.",
   "@windowsUninstallKeepsFiles": {
     "description": "Small text under the 'Also delete its settings and cache' checkbox: the user's own files are never deleted, with the box ticked or not. Windows only."
   },
@@ -8245,11 +8245,11 @@
   },
   "windowsUninstallNotInstalledTitle": "Aquí no hay nada que desinstalar",
   "@windowsUninstallNotInstalledTitle": {
-    "description": "Title of the uninstall window when it was opened some other way than by uninstalling qUnleashed from Windows, so it has no uninstaller to run. Windows only."
+    "description": "Title of the uninstall window when it was opened some other way than by uninstalling qMomentum from Windows, so it has no uninstaller to run. Windows only."
   },
-  "windowsUninstallNotInstalledBody": "Para desinstalar qUnleashed, use Configuración de Windows, en Aplicaciones. Desde allí se abre esta ventana para preguntar por sus datos.",
+  "windowsUninstallNotInstalledBody": "Para desinstalar qMomentum, use Configuración de Windows, en Aplicaciones. Desde allí se abre esta ventana para preguntar por sus datos.",
   "@windowsUninstallNotInstalledBody": {
-    "description": "Text of the uninstall window when it was opened some other way than by uninstalling qUnleashed from Windows: it says where to uninstall from. 'Windows Settings' and 'Apps' are Windows' own names; use the ones Windows shows in this language. Windows only."
+    "description": "Text of the uninstall window when it was opened some other way than by uninstalling qMomentum from Windows: it says where to uninstall from. 'Windows Settings' and 'Apps' are Windows' own names; use the ones Windows shows in this language. Windows only."
   },
   "windowsUninstallFailedTitle": "La desinstalación no se inició",
   "@windowsUninstallFailedTitle": {
@@ -9555,7 +9555,7 @@
   "@incomingUnsupportedTitle": {
     "description": "Title of the message when another app opened or shared a file this app cannot open. Under it is the file's name."
   },
-  "incomingUnsupported": "qUnleashed abre estos archivos: {extensions}",
+  "incomingUnsupported": "qMomentum abre estos archivos: {extensions}",
   "@incomingUnsupported": {
     "description": "Under the name of a file from another app that is none of these. The extensions are a list, such as .nfc, .sub, .ir",
     "placeholders": {
@@ -9568,11 +9568,11 @@
   "@incomingUnreadableTitle": {
     "description": "Title of the message when a file from another app could not be read, or is too large."
   },
-  "incomingUnreadable": "qUnleashed no pudo leerlo. Guarde el archivo en el teléfono y ábralo desde allí.",
+  "incomingUnreadable": "qMomentum no pudo leerlo. Guarde el archivo en el teléfono y ábralo desde allí.",
   "@incomingUnreadable": {
     "description": "Under the name of a file that another app opened or shared, but that could not be read."
   },
-  "incomingTooLarge": "Este archivo es demasiado grande. qUnleashed abre archivos de hasta {size}.",
+  "incomingTooLarge": "Este archivo es demasiado grande. qMomentum abre archivos de hasta {size}.",
   "@incomingTooLarge": {
     "description": "Under the name of a file from another app that is over the limit.",
     "placeholders": {

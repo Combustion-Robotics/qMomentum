@@ -3,7 +3,7 @@
 # them from check_linux_abi.sh --print-floor, and runs `nfpm package -p deb`
 # and `-p rpm` on it, and `-p archlinux` on a copy it adjusts for pacman.
 # docs/adr/0019-linux-packages.md says why the dependencies are what they are.
-name: qunleashed
+name: qmomentum
 arch: ${QU_PKG_ARCH}
 platform: linux
 version: ${QU_PKG_VERSION}
@@ -14,13 +14,13 @@ prerelease: ${QU_PKG_PRERELEASE}
 release: "1"
 section: utils
 priority: optional
-maintainer: DarkFlippers <noreply@q.unleashedflip.com>
-vendor: DarkFlippers
-homepage: https://q.unleashedflip.com/
+maintainer: Combustion-Robotics <noreply@users.noreply.github.com>
+vendor: Combustion-Robotics
+homepage: https://github.com/Combustion-Robotics/qMomentum
 license: GPL-3.0-or-later
 description: |-
-  Companion app for Flipper Zero on Unleashed firmware
-  qUnleashed connects to a Flipper Zero over Bluetooth LE or a USB cable,
+  Companion app for Flipper Zero on Momentum firmware
+  qMomentum connects to a Flipper Zero over Bluetooth LE or a USB cable,
   installs and repairs its firmware, and browses, edits and syncs its files.
 
 overrides:
@@ -91,35 +91,35 @@ overrides:
     # scripts.
 
 archlinux:
-  packager: DarkFlippers <noreply@q.unleashedflip.com>
+  packager: Combustion-Robotics <noreply@users.noreply.github.com>
 
 # The bundle as a tree, so the .rpm owns its directories and an uninstall
 # leaves none behind. Everything else at 0644 whatever the checkout says.
 contents:
   - src: ${QU_PKG_BUNDLE}
-    dst: /opt/qunleashed
+    dst: /opt/qmomentum
     type: tree
-  - src: /opt/qunleashed/qunleashed
-    dst: /usr/bin/qunleashed
+  - src: /opt/qmomentum/qmomentum
+    dst: /usr/bin/qmomentum
     type: symlink
-  - src: ${QU_PKG_SOURCE}/linux/packaging/com.darkflippers.qunleashed.desktop
-    dst: /usr/share/applications/com.darkflippers.qunleashed.desktop
+  - src: ${QU_PKG_SOURCE}/linux/packaging/com.combustionrobotics.qmomentum.desktop
+    dst: /usr/share/applications/com.combustionrobotics.qmomentum.desktop
     file_info: {mode: 0644}
-  - src: ${QU_PKG_SOURCE}/linux/packaging/com.darkflippers.qunleashed.metainfo.xml
-    dst: /usr/share/metainfo/com.darkflippers.qunleashed.metainfo.xml
+  - src: ${QU_PKG_SOURCE}/linux/packaging/com.combustionrobotics.qmomentum.metainfo.xml
+    dst: /usr/share/metainfo/com.combustionrobotics.qmomentum.metainfo.xml
     file_info: {mode: 0644}
   - src: ${QU_PKG_SOURCE}/linux/app_icon.png
-    dst: /usr/share/icons/hicolor/512x512/apps/com.darkflippers.qunleashed.png
+    dst: /usr/share/icons/hicolor/512x512/apps/com.combustionrobotics.qmomentum.png
     file_info: {mode: 0644}
-  - src: ${QU_PKG_SOURCE}/linux/packaging/70-qunleashed.rules
-    dst: /usr/lib/udev/rules.d/70-qunleashed.rules
+  - src: ${QU_PKG_SOURCE}/linux/packaging/70-qmomentum.rules
+    dst: /usr/lib/udev/rules.d/70-qmomentum.rules
     file_info: {mode: 0644}
   - src: ${QU_PKG_SOURCE}/LICENSE
-    dst: /usr/share/doc/qunleashed/copyright
+    dst: /usr/share/doc/qmomentum/copyright
     packager: deb
     file_info: {mode: 0644}
   - src: ${QU_PKG_SOURCE}/LICENSE
-    dst: /usr/share/licenses/qunleashed/LICENSE
+    dst: /usr/share/licenses/qmomentum/LICENSE
     packager: rpm
     type: license
     file_info: {mode: 0644}

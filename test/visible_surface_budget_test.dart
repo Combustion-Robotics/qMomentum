@@ -28,7 +28,7 @@ import 'ratchet.dart';
 /// and `_RailText`, the side bar's names, group titles and app name, which
 /// are translated constants, the device label, itself a switch over
 /// constants, and the update badge's status - a translated sentence around a
-/// qUnleashed release version from the update feed, or a download
+/// qMomentum release version from the update feed, or a download
 /// percentage. Never the Flipper's own name.
 /// `lib/components` - `_DeviceSubtitle`, the Flipper's name under the app bar
 /// title; `QIcon`, a picture from the app's assets or an app's own icon; and

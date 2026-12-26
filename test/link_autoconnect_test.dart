@@ -488,7 +488,7 @@ void main() {
 
   // Android with the app running: the attach broadcast starts a dial, which
   // asks for the USB permission itself, while Android asks "Open
-  // qUnleashed?". Confirming grants the permission without answering the
+  // qMomentum?". Confirming grants the permission without answering the
   // dial's own request. flipperlib's gate notices the grant while the dial is
   // still waiting; this covers a dial that had already ended, after which the
   // cable, still in, was never tried again. `MainActivity` now reports the

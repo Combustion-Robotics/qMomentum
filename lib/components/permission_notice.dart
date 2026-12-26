@@ -285,7 +285,7 @@ class PermissionGate extends StatelessWidget {
   final VoidCallback onAction;
 
   /// Where in system settings the switch is, when the path is worth naming.
-  /// `Settings › qUnleashed › Bluetooth` saves a hunt through a list.
+  /// `Settings › qMomentum › Bluetooth` saves a hunt through a list.
   final String? hint;
 
   @override

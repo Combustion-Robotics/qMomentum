@@ -125,11 +125,11 @@ class _AboutPageState extends State<AboutPage>
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Unleashed',
+                  'qMomentum',
                   style: TextStyle(
                     fontFamily: 'GravityBold8',
                     fontSize: titleSize,
-                    color: const Color(0xFFEF4848),
+                    color: const Color(0xFF7D74D9),
                     height: 1.0,
                     shadows: const [
                       Shadow(color: Color(0x809D988E), offset: Offset(6, 4)),
@@ -138,7 +138,7 @@ class _AboutPageState extends State<AboutPage>
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'firmware',
+                  'app',
                   style: TextStyle(
                     fontFamily: 'GravityBold8',
                     fontSize: titleSize,
@@ -220,7 +220,7 @@ const _navBtns = <_Btn>[
 ];
 
 List<_Btn> _extraButtons(L10n s) => <_Btn>[
-  _Btn(s.aboutAppWebsite, 'https://q.unleashedflip.com/'),
+  _Btn('qUnleashed', 'https://github.com/DarkFlippers/qUnleashed'),
   _Btn(s.aboutAppGithub, ReleaseFeed.repoUrl),
   _Btn(
     s.aboutDonateFirmware,

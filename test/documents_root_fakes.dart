@@ -104,4 +104,4 @@ io.Directory blockedUnder(io.Directory tmp, String name) {
 
 /// The app's own folder inside [parent], as the resolver builds it.
 String appFolderIn(io.Directory parent) =>
-    '${parent.path}${io.Platform.pathSeparator}qUnleashed';
+    '${parent.path}${io.Platform.pathSeparator}qMomentum';

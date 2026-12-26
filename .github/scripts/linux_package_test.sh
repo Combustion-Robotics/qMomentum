@@ -55,8 +55,8 @@ chmod 0755 "$STUB"
 # app is a script that says it started, so the AppImage can be run.
 BUNDLE="$TMP/bundle"
 mkdir -p "$BUNDLE/lib" "$BUNDLE/data/flutter_assets"
-printf '#!/bin/sh\necho "qunleashed started: $*"\n' >"$BUNDLE/qunleashed"
-chmod 0755 "$BUNDLE/qunleashed"
+printf '#!/bin/sh\necho "qmomentum started: $*"\n' >"$BUNDLE/qmomentum"
+chmod 0755 "$BUNDLE/qmomentum"
 printf 'handler' >"$BUNDLE/lib/crashpad_handler" && chmod 0755 "$BUNDLE/lib/crashpad_handler"
 printf 'library' >"$BUNDLE/lib/libapp.so" && chmod 0644 "$BUNDLE/lib/libapp.so"
 printf '{}' >"$BUNDLE/data/flutter_assets/version.json"
@@ -68,7 +68,7 @@ chmod 0775 "$BUNDLE/data"
 names() { awk '{ $1 = $2 = $3 = $4 = $5 = ""; print }' | sed 's/^ *//'; }
 
 # Which packaged bundles the stub was handed, from its log $1, as
-# deb/opt/qunleashed 755|rpm/...
+# deb/opt/qmomentum 755|rpm/...
 checked() { sed -E 's#^.*/(deb|rpm|archlinux|appimage)/#\1/#' "$1" | paste -sd'|'; }
 
 # Field $2 of the Arch package $1's .PKGINFO, a line per value.
@@ -88,7 +88,7 @@ echo "linux_package.sh"
 if ! package 0.19.0 x64; then
   fail "a release packages" "$out"
 else
-  base="$TMP/dist-0.19.0-x64/qunleashed_0.19.0_linux_x64"
+  base="$TMP/dist-0.19.0-x64/qmomentum_0.19.0_linux_x64"
   expect "the four files are named for the asset version and arch" \
     "$base.AppImage $base.deb $base.pkg.tar.zst $base.rpm" "$(echo "$TMP/dist-0.19.0-x64"/*)"
   expect "the .deb carries the release version" "0.19.0-1 amd64" \
@@ -130,21 +130,21 @@ else
   deb_files="$(dpkg-deb -c "$base.deb" | names)"
   rpm_files="$(rpm -qp --qf '[%{FILENAMES} -> %{FILELINKTOS}\n]' "$base.rpm" 2>/dev/null)"
   arch_files="$(tar --zstd -tvf "$base.pkg.tar.zst" | names)"
-  for file in /opt/qunleashed/lib/crashpad_handler \
-    /usr/share/applications/com.darkflippers.qunleashed.desktop \
-    /usr/share/metainfo/com.darkflippers.qunleashed.metainfo.xml \
-    /usr/share/icons/hicolor/512x512/apps/com.darkflippers.qunleashed.png \
-    /usr/lib/udev/rules.d/70-qunleashed.rules; do
+  for file in /opt/qmomentum/lib/crashpad_handler \
+    /usr/share/applications/com.combustionrobotics.qmomentum.desktop \
+    /usr/share/metainfo/com.combustionrobotics.qmomentum.metainfo.xml \
+    /usr/share/icons/hicolor/512x512/apps/com.combustionrobotics.qmomentum.png \
+    /usr/lib/udev/rules.d/70-qmomentum.rules; do
     holds "$deb_files" ".$file" ".deb holds $file"
     holds "$rpm_files" "$file -> " ".rpm holds $file"
     holds "$arch_files" "${file#/}" "the Arch package holds $file"
   done
-  holds "$deb_files" "./usr/bin/qunleashed -> /opt/qunleashed/qunleashed" ".deb links /usr/bin/qunleashed"
-  holds "$rpm_files" "/usr/bin/qunleashed -> /opt/qunleashed/qunleashed" ".rpm links /usr/bin/qunleashed"
-  holds "$arch_files" "usr/bin/qunleashed -> /opt/qunleashed/qunleashed" "the Arch package links /usr/bin/qunleashed"
+  holds "$deb_files" "./usr/bin/qmomentum -> /opt/qmomentum/qmomentum" ".deb links /usr/bin/qmomentum"
+  holds "$rpm_files" "/usr/bin/qmomentum -> /opt/qmomentum/qmomentum" ".rpm links /usr/bin/qmomentum"
+  holds "$arch_files" "usr/bin/qmomentum -> /opt/qmomentum/qmomentum" "the Arch package links /usr/bin/qmomentum"
   # Owned, so removing the package removes the folder.
-  holds "$rpm_files" "/opt/qunleashed -> " ".rpm owns /opt/qunleashed"
-  holds "$arch_files" "opt/qunleashed/" "the Arch package owns /opt/qunleashed"
+  holds "$rpm_files" "/opt/qmomentum -> " ".rpm owns /opt/qmomentum"
+  holds "$arch_files" "opt/qmomentum/" "the Arch package owns /opt/qmomentum"
 
   reload="$(<"$HERE/../../linux/packaging/udev-reload.sh")"
   expect ".deb reloads udev after install" "$reload" "$(dpkg-deb -I "$base.deb" postinst 2>&1)"
@@ -162,19 +162,19 @@ else
   # Every package opened again and its bundle checked, with the handler's mode
   # intact in each.
   expect "the bundle in each package is checked, its handler still 755" \
-    "deb/opt/qunleashed 755|rpm/opt/qunleashed 755|archlinux/opt/qunleashed 755|appimage/usr/lib/qunleashed 755" \
+    "deb/opt/qmomentum 755|rpm/opt/qmomentum 755|archlinux/opt/qmomentum 755|appimage/usr/lib/qmomentum 755" \
     "$(checked "$CHECK_LOG")"
 
   # Started the way a user starts it: through its own runtime, which finds the
   # image, then AppRun, which finds the app. Extracted, so no FUSE is needed.
-  expect "the AppImage starts the app" "qunleashed started: --flag" \
+  expect "the AppImage starts the app" "qmomentum started: --flag" \
     "$(cd "$TMP" && env -u VERBOSE APPIMAGE_EXTRACT_AND_RUN=1 "$base.AppImage" --flag 2>&1 || true)"
 fi
 
 if ! package 0.19.0-dev.110330 x64; then
   fail "a dev build packages" "$out"
 else
-  base="$TMP/dist-0.19.0-dev.110330-x64/qunleashed_0.19.0-dev.110330_linux_x64"
+  base="$TMP/dist-0.19.0-dev.110330-x64/qmomentum_0.19.0-dev.110330_linux_x64"
   deb_version="$(dpkg-deb -f "$base.deb" Version)"
   rpm_version="$(rpm -qp --qf '%{VERSION}-%{RELEASE}' "$base.rpm" 2>/dev/null)"
   expect "the .deb carries the dev version as a prerelease" "0.19.0~dev.110330-1" "$deb_version"
@@ -198,7 +198,7 @@ fi
 if ! package 0.19.0 arm64; then
   fail "an arm64 release packages" "$out"
 else
-  base="$TMP/dist-0.19.0-arm64/qunleashed_0.19.0_linux_arm64"
+  base="$TMP/dist-0.19.0-arm64/qmomentum_0.19.0_linux_arm64"
   expect "the arm64 .deb is for arm64" arm64 "$(dpkg-deb -f "$base.deb" Architecture)"
   expect "the arm64 .rpm is for aarch64" aarch64 "$(rpm -qp --qf '%{ARCH}' "$base.rpm" 2>/dev/null)"
   expect "the arm64 Arch package is for aarch64" aarch64 "$(pkginfo "$base.pkg.tar.zst" arch)"
@@ -224,14 +224,14 @@ CHECK_LOG="$TMP/checked-fail" FAIL_CHECK=1 QU_PACKAGE_CHECK="$STUB" \
   refused "a packaged bundle that fails its check fails the script" "failed its check" \
   "$BUNDLE" 0.19.0 x64 "$TMP/dist-fail"
 # The stub failed it, at the first package, rather than whatever runs without it.
-expect "the failing check is the one it was given" "deb/opt/qunleashed 755" \
+expect "the failing check is the one it was given" "deb/opt/qmomentum 755" \
   "$(checked "$TMP/checked-fail")"
 # The release passes no QU_PACKAGE_CHECK, so check_linux_abi.sh runs and fails
 # on the fixture, saying why in an ::error:: of its own - which neither a
 # check that just fails nor a missing one would print.
 if out="$("$SCRIPT" "$BUNDLE" 0.19.0 x64 "$TMP/dist-default" 2>&1)"; then
   fail "without QU_PACKAGE_CHECK the release's own guard runs: exited zero" "$out"
-elif [[ "$out" != *"packaged at deb/opt/qunleashed:"*"::error::"*"::error::The bundle inside a package failed its check"* ]]; then
+elif [[ "$out" != *"packaged at deb/opt/qmomentum:"*"::error::"*"::error::The bundle inside a package failed its check"* ]]; then
   fail "without QU_PACKAGE_CHECK the release's own guard runs" "$out"
 else
   pass "without QU_PACKAGE_CHECK the release's own guard runs"

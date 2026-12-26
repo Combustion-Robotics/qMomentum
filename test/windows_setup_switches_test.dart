@@ -11,8 +11,9 @@ import 'held_file.dart';
 void main() {
   const request = AppUpdateRequest(
     appPid: 4242,
-    log: r'C:\Users\Іван Петренко\AppData\Local\Temp\qunleashed-update\setup.log',
-    ready: r'C:\Users\Іван Петренко\AppData\Local\Temp\qunleashed-update\update-window.ready',
+    log:
+        r'C:\Users\Іван Петренко\AppData\Local\Temp\qmomentum-update\setup.log',
+    ready: r'C:\Users\Іван Петренко\AppData\Local\Temp\qmomentum-update\update-window.ready',
   );
 
   group('AppUpdateRequest', () {

@@ -20,7 +20,7 @@ import 'notification.dart';
 /// screen. That is the right trade, and it is **silent**, which is the half
 /// this widget exists for: the user's keys, dumps and IR library are somewhere
 /// they did not put them, every other sentence in the app says
-/// `Documents/qUnleashed`, and nothing would otherwise connect the two.
+/// `Documents/qMomentum`, and nothing would otherwise connect the two.
 ///
 /// Three rules of its own, in the same shape as `permission_notice.dart`'s
 /// `PermissionNotice`, with one difference named below:
@@ -191,15 +191,15 @@ class _StorageRootNoticeState extends State<StorageRootNotice> {
   /// Says what actually happened, which is not always what was asked for.
   ///
   /// The pick is **stored**, not proven: `chooseDocumentsRoot` writes the path
-  /// and the chain then has to create `qUnleashed` inside it, which a
+  /// and the chain then has to create `qMomentum` inside it, which a
   /// read-only drive, an ACL the picker was happy with, or a share that
   /// dropped in between will refuse. The chain then moves on to the next
   /// candidate, which on a machine already showing this notice is the folder
   /// it was already using.
   ///
   /// So this compares the resolution against the pick instead of announcing
-  /// the resolution. Announcing it read "qUnleashed will keep its files in
-  /// …\AppData\Roaming\qUnleashed … restart the app to use the new folder
+  /// the resolution. Announcing it read "qMomentum will keep its files in
+  /// …\AppData\Roaming\qMomentum … restart the app to use the new folder
   /// everywhere" — in green, naming a folder the user had not chosen, with the
   /// notice they had just tried to clear still underneath it. The only record
   /// was a line that never alerts, and the reasonable conclusion was that the

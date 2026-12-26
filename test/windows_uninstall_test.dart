@@ -60,10 +60,10 @@ void main() {
       // paths do not have one.
       await File(_join(support, 'shared_preferences.json')).create();
       await Directory(_join(support, 'sentry-native')).create();
-      await Directory(_join(support, 'QUNLEASHED')).create();
+      await Directory(_join(support, 'QMOMENTUM')).create();
       expect(
         kAppDocumentsFolderName.toLowerCase(),
-        'qunleashed',
+        'qmomentum',
         reason: 'the folder this test makes is that one',
       );
       expect(await collect(), [
@@ -84,7 +84,7 @@ void main() {
       // Not the app's, though the names come close; and not the uninstall's
       // own folder, which holds the list and the log while it runs.
       for (final name in [
-        'qunleashed',
+        'qmomentum',
         'qu_setup_window_test_1',
         'other-app',
         'irdb-1.zip',
@@ -107,7 +107,7 @@ void main() {
       // The temporary folder is every program's: a generic prefix there
       // deletes another program's files with this one's.
       for (final name in kAppTempNames) {
-        expect(name, startsWith('qunleashed'));
+        expect(name, startsWith('qmomentum'));
       }
     });
 
@@ -135,7 +135,7 @@ void main() {
       final old = await Directory(
         _join(Directory(_join(support, 'backups')), 'old'),
       ).create(recursive: true);
-      final files = await Directory(_join(old, 'QUNLEASHED')).create();
+      final files = await Directory(_join(old, 'QMOMENTUM')).create();
       await File(_join(files, 'dump.nfc')).create();
       await File(_join(old, 'cache.bin')).create();
       await File(_join(support, 'backups${Platform.pathSeparator}a.txt'))
@@ -218,7 +218,7 @@ void main() {
 
       test('the support folder chosen to hold them', () async {
         // Choosing the support folder's parent makes the support folder the
-        // user's own `qUnleashed` folder - by name, on Windows.
+        // user's own `qMomentum` folder - by name, on Windows.
         final named = await Directory(_join(root, kAppDocumentsFolderName))
             .create();
         support = named;
@@ -264,7 +264,7 @@ void main() {
 
       test('a chosen folder spelled with a trailing separator', () async {
         // As a folder picker can return it, which `pathJoin` turns into a
-        // doubled separator before `qUnleashed`.
+        // doubled separator before `qMomentum`.
         support = await Directory(_join(root, kAppDocumentsFolderName))
             .create();
         await File(_join(support, 'dump.nfc')).create();
@@ -303,7 +303,7 @@ void main() {
       });
 
       test('a chosen folder never written to keeps nothing back', () async {
-        // Its `qUnleashed` was never made, so there is nothing in it to keep.
+        // Its `qMomentum` was never made, so there is nothing in it to keep.
         final cache = await Directory(_join(support, 'http_cache')).create();
         final keep = await roots(chosen: cache);
         expect(await collect(keep: keep), [support.path]);
@@ -312,7 +312,7 @@ void main() {
   });
 
   group('WindowsUninstallController', () {
-    const uninstaller = r'C:\Programs\qUnleashed\unins000.exe';
+    const uninstaller = r'C:\Programs\qMomentum\unins000.exe';
     late Directory work;
     late List<(String, List<String>)> started;
     late Object? startError;
@@ -327,7 +327,7 @@ void main() {
       startError = null;
       quits = 0;
       data = () async => [
-        r'C:\Users\Анна\AppData\Roaming\com.darkflippers\qUnleashed',
+        r'C:\Users\Анна\AppData\Roaming\com.combustionrobotics\qMomentum',
       ];
       recordKeptLines();
     });
@@ -383,7 +383,7 @@ void main() {
     test('with the data, passes the list of it, in UTF-8', () async {
       final paths = [
         ...await data(),
-        r'C:\Users\Анна\AppData\Local\Temp\qunleashed_share',
+        r'C:\Users\Анна\AppData\Local\Temp\qmomentum_share',
       ];
       data = () async => paths;
       final c = controller();
@@ -556,9 +556,9 @@ void main() {
   });
 
   group('what the packaging files must agree on', () {
-    // qunleashed.iss, launcher.cs and windows.ps1 run in no PR job, so the
+    // qmomentum.iss, launcher.cs and windows.ps1 run in no PR job, so the
     // names both halves use are checked here, from the Dart side.
-    final iss = File('windows/packaging/qunleashed.iss').readAsStringSync();
+    final iss = File('windows/packaging/qmomentum.iss').readAsStringSync();
 
     test('the switches the uninstaller starts the app with', () {
       expect(
