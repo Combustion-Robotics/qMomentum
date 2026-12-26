@@ -124,7 +124,7 @@ else
   deb_description="$(dpkg-deb -f "$base.deb" Description)"
   expect "the Arch package describes itself in the .deb's summary" \
     "${deb_description%%$'\n'*}" "$(pkginfo "$base.pkg.tar.zst" pkgdesc)"
-  expect "the Arch package names its packager" "DarkFlippers <noreply@q.unleashedflip.com>" \
+  expect "the Arch package names its packager" "Combustion-Robotics <noreply@users.noreply.github.com>" \
     "$(pkginfo "$base.pkg.tar.zst" packager)"
 
   deb_files="$(dpkg-deb -c "$base.deb" | names)"
