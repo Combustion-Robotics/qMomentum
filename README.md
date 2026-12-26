@@ -104,7 +104,7 @@ qUnleashed keeps the familiar companion-app workflows from the original Flipper 
 
 - **Updater.** Firmware-centric for Unleashed: release/dev channel tracking with changelogs, downloads and in-app install, including Unleashed variants (base, extra apps, compact). Momentum and official firmware channels are supported as well.
 - **Repair from DFU mode.** If the firmware is broken, qUnleashed can fully re-flash the device over USB in DFU/recovery mode — core firmware, radio stack and FUS handling — mirroring qFlipper's Full Repair flow.
-- **Release notifications.** Optional push notifications for new Unleashed and official firmware releases, with a separate opt-in for dev-channel builds.
+- **Release notifications.** Optional push notifications for new Unleashed and official firmware releases, with a separate opt-in for dev-channel builds. Momentum releases are not covered: the notifications come from qUnleashed's server.
 
 ### Device
 
