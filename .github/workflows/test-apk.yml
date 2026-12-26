@@ -1,0 +1,52 @@
+name: Android test APK
+
+# An APK to try a pull request on a phone. It needs no secrets: it is signed
+# with a debug key made on the runner, so installing a later one means
+# uninstalling this one first. Releases are auto-release.yml's.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build test APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: ./.github/actions/setup-flutter
+
+      - name: Stub the Firebase options
+        run: .github/scripts/stub_firebase_config.sh
+
+      - name: Build
+        run: |
+          flutter build apk --release --target-platform android-arm64
+          mv build/app/outputs/flutter-apk/app-release.apk qmomentum_test_arm64.apk
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: qmomentum-test-apk
+          path: qmomentum_test_arm64.apk
+          if-no-files-found: error
+          retention-days: 30

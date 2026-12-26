@@ -27,7 +27,7 @@
 
 Everything else comes from qUnleashed. qMomentum has its own name, app ID, icon and files folder (`Documents/qMomentum`), so both can be installed side by side. It is not made, endorsed or supported by the qUnleashed or DarkFlippers projects.
 
-This fork has no published builds yet, so build it from source for Android, Windows or Linux:
+This fork has no published releases yet. Every pull request builds an Android test APK, attached to its "Android test APK" run in the Actions tab. Or build it from source for Android, Windows or Linux:
 
 ```bash
 git clone --recurse-submodules https://github.com/Combustion-Robotics/qMomentum.git
