@@ -244,7 +244,8 @@ class ReleaseFeed {
 
   /// The repository the releases are published from. The About page links
   /// it too, so the two cannot name different repositories.
-  static const String repoUrl = 'https://github.com/DarkFlippers/qUnleashed';
+  static const String repoUrl =
+      'https://github.com/Combustion-Robotics/qMomentum';
 
   static const String releasesUrl = '$repoUrl/releases';
 

@@ -1,23 +1,42 @@
 <p align="center">
-  <img src="assets/img/firmware/cfw.png" alt="qUnleashed" width="96" height="96">
+  <img src="assets/img/firmware/mntm.png" alt="qMomentum" width="96" height="96">
 </p>
 
 <p align="center">
-  <strong>A Flutter companion app for Flipper Zero, built for Unleashed and other firmware.</strong>
+  <strong>A Flutter companion app for Flipper Zero, with Momentum, Unleashed and official firmware support.</strong>
   <br>
   BLE/USB connection, firmware updates and DFU repair, remote control, archive,
   file manager and a toolbox — one codebase, five platforms.
   <br>
-  <a href="https://q.unleashedflip.com/">q.unleashedflip.com</a>
+  A fork of <a href="https://github.com/DarkFlippers/qUnleashed">qUnleashed</a>.
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FDarkFlippers%2FqUnleashed%2Fmain%2Fpubspec.yaml&query=%24.version&label=version&color=4C8DFF">
+  <img alt="Version" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FCombustion-Robotics%2FqMomentum%2Fmain%2Fpubspec.yaml&query=%24.version&label=version&color=4C8DFF">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-Multiplatform-02569B?logo=flutter&logoColor=white">
-  <img alt="Dart" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FDarkFlippers%2FqUnleashed%2Fmain%2Fpubspec.yaml&query=%24.environment.sdk&label=Dart%20SDK&color=0175C2&logo=dart">
+  <img alt="Dart" src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FCombustion-Robotics%2FqMomentum%2Fmain%2Fpubspec.yaml&query=%24.environment.sdk&label=Dart%20SDK&color=0175C2&logo=dart">
   <img alt="Platforms" src="https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20macOS%20%7C%20Windows%20%7C%20Linux-blue">
-  <img alt="License" src="https://img.shields.io/github/license/DarkFlippers/qUnleashed">
+  <img alt="License" src="https://img.shields.io/github/license/Combustion-Robotics/qMomentum">
 </p>
+
+`qMomentum` is a fork of **[qUnleashed](https://github.com/DarkFlippers/qUnleashed)** by **[DarkFlippers](https://github.com/DarkFlippers)** that adds **[Momentum firmware](https://github.com/Next-Flip/Momentum-Firmware)**:
+
+- **Install and update Momentum** from the firmware card, release and dev channels, with changelogs.
+- **A Momentum theme**, dark with the purple of its logo, which the app switches to when a Flipper running Momentum connects.
+- **Momentum as an SDK source** for building apps on a computer.
+
+Everything else is qUnleashed, and the app still goes by that name on your device. This fork has no published builds yet, so build it from source:
+
+```bash
+git clone --recurse-submodules https://github.com/Combustion-Robotics/qMomentum.git
+cd qMomentum
+.github/scripts/stub_firebase_config.sh
+flutter run
+```
+
+The stub stands in for the Firebase configuration, so a build made this way gets no push notifications.
+
+## About qUnleashed
 
 `qUnleashed` is a Flutter companion app for **Flipper Zero**, written from scratch as an alternative to **[Flipper Android App](https://github.com/flipperdevices/Flipper-Android-App.git)** and tailored for custom firmware, first of all **[Unleashed firmware](https://github.com/DarkFlippers/unleashed-firmware.git)** by **[DarkFlippers](https://github.com/DarkFlippers)**. The app is optimized around Unleashed-specific workflows: tracking firmware releases, reading changelogs, downloading updates and installing them directly from the app, while also reworking and extending parts of the original Flipper app experience.
 
@@ -83,7 +102,7 @@ qUnleashed keeps the familiar companion-app workflows from the original Flipper 
 
 ### Firmware
 
-- **Updater.** Firmware-centric for Unleashed: release/dev channel tracking with changelogs, downloads and in-app install, including Unleashed variants (base, extra apps, compact). Official firmware channels are supported as well.
+- **Updater.** Firmware-centric for Unleashed: release/dev channel tracking with changelogs, downloads and in-app install, including Unleashed variants (base, extra apps, compact). Momentum and official firmware channels are supported as well.
 - **Repair from DFU mode.** If the firmware is broken, qUnleashed can fully re-flash the device over USB in DFU/recovery mode — core firmware, radio stack and FUS handling — mirroring qFlipper's Full Repair flow.
 - **Release notifications.** Optional push notifications for new Unleashed and official firmware releases, with a separate opt-in for dev-channel builds.
 

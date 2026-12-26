@@ -208,7 +208,7 @@ void main() {
       final (_, stable) = await readNotes(notes, listed: notes);
       expect(
         stable.single.toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/RELEASE_NOTES.md',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/RELEASE_NOTES.md',
       );
       final (_, dev) = await readNotes(
         notes,
@@ -217,7 +217,7 @@ void main() {
       );
       expect(
         dev.single.toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/download/dev/RELEASE_NOTES.md',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/download/dev/RELEASE_NOTES.md',
       );
     });
 
@@ -256,7 +256,7 @@ void main() {
           '## New in this build\n'
           '- Tools: **Something new** (by @a | PR #1)\n'
           '\n'
-          '[All changes](https://github.com/DarkFlippers/qUnleashed/blob/cc002794/CHANGELOG.md)\n';
+          '[All changes](https://github.com/Combustion-Robotics/qMomentum/blob/cc002794/CHANGELOG.md)\n';
       final (text, _) = await readNotes(
         dev,
         listed: dev,
@@ -372,11 +372,11 @@ void main() {
     test('reads each track from its fixed-name SHA256SUMS, not the API', () {
       expect(
         ReleaseFeed.manifestUrl(ReleaseTrack.stable).toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/SHA256SUMS',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/SHA256SUMS',
       );
       expect(
         ReleaseFeed.manifestUrl(ReleaseTrack.dev).toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/download/dev/SHA256SUMS',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/download/dev/SHA256SUMS',
       );
     });
 
@@ -387,20 +387,20 @@ void main() {
         final stable = (await feed.read(ReleaseTrack.stable)).candidate!;
         expect(
           stable.downloadUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/qunleashed_0.18.2_windows_x64.exe',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/qunleashed_0.18.2_windows_x64.exe',
         );
         expect(
           stable.pageUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/latest',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/latest',
         );
         final dev = (await feed.read(ReleaseTrack.dev)).candidate!;
         expect(
           dev.downloadUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/download/dev/qunleashed_0.18.2_windows_x64.exe',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/download/dev/qunleashed_0.18.2_windows_x64.exe',
         );
         expect(
           dev.pageUrl.toString(),
-          'https://github.com/DarkFlippers/qUnleashed/releases/tag/dev',
+          'https://github.com/Combustion-Robotics/qMomentum/releases/tag/dev',
         );
       },
     );

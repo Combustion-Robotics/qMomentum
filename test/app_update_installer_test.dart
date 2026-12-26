@@ -124,7 +124,7 @@ void main() {
       expect(launching, ['launching']);
       expect(
         downloaded.toString(),
-        'https://github.com/DarkFlippers/qUnleashed/releases/latest/download/qunleashed_0.18.3_windows_x64.exe',
+        'https://github.com/Combustion-Robotics/qMomentum/releases/latest/download/qunleashed_0.18.3_windows_x64.exe',
       );
       expect(
         startedExe,
