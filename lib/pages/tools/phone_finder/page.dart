@@ -15,7 +15,7 @@ import '../../../services/permissions/permission.dart';
 import '../../../services/phone_finder/ringer.dart';
 import '../../../services/phone_finder/settings.dart';
 import '../../../theme/theme.dart';
-import '../phone_finder_scope.dart';
+import 'scope.dart';
 
 /// A switch, or a row that opens something when it has no [value].
 class _Item {
@@ -43,8 +43,8 @@ class _Item {
 
 /// Whether the Flipper may ring this phone, how it rings, and the way to get
 /// the app onto the Flipper.
-class PhoneFinderSettingsPage extends StatelessWidget {
-  const PhoneFinderSettingsPage({super.key});
+class PhoneFinderPage extends StatelessWidget {
+  const PhoneFinderPage({super.key});
 
   /// Built for Momentum by `.github/workflows/phone-finder-app.yml`. The page
   /// this opens says so when the connected Flipper cannot run it.
@@ -141,7 +141,7 @@ class PhoneFinderSettingsPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
-        title: Text(l10n.settingsPhoneFinderTitle),
+        title: Text(l10n.toolPhoneFinder),
         backgroundColor: colors.background,
         surfaceTintColor: colors.transparent,
       ),

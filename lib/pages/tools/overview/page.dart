@@ -20,6 +20,8 @@ import '../mifare/reader_key_wizard_page.dart';
 import '../mifare/recover_page.dart';
 import '../ulc/ulc_page.dart';
 import '../subghz/seed/seed_page.dart';
+import '../phone_finder/page.dart';
+import '../phone_finder/scope.dart';
 import '../plotter/page.dart';
 import 'models/tool.dart';
 import 'widgets/app_version.dart';
@@ -39,9 +41,12 @@ class ToolsPage extends StatelessWidget {
   /// what `ensureReady` enforces - not which backend the catalog is using.
   /// Flibler has no server path, so pinning the server or a catalog build
   /// faulting leaves it working; it used to take the entry point with it. #248
+  ///
+  /// [canRing] is whether this phone can ring for Phone Finder: Android only.
   static List<ToolGroup> _toolGroups(
     L10n s,
     bool localReady,
+    bool canRing,
     DumpPicker? pickDump,
   ) => [
     ToolGroup(
@@ -82,6 +87,14 @@ class ToolsPage extends StatelessWidget {
           description: s.toolPixelDrawSubtitle,
           routeBuilder: _buildPaintPage,
         ),
+        if (canRing)
+          ToolItemModel(
+            iconAsset: 'assets/ic/device/ring.svg',
+            iconColor: const Color(0xFF26A69A),
+            title: s.toolPhoneFinder,
+            description: s.toolPhoneFinderSubtitle,
+            routeBuilder: _buildPhoneFinderPage,
+          ),
       ],
     ),
     ToolGroup(
@@ -292,6 +305,7 @@ class ToolsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    final canRing = PhoneFinderScope.maybeOf(context) != null;
     return ColoredBox(
       color: colors.background,
       child: SafeArea(
@@ -307,6 +321,7 @@ class ToolsPage extends StatelessWidget {
                 for (final group in _toolGroups(
                   context.l10n,
                   AssemblerController.instance.localReady,
+                  canRing,
                   pickDump,
                 ))
                   if (group.items.isNotEmpty)
@@ -348,6 +363,8 @@ Widget _buildPlotterPage(BuildContext context) => const PulsePlotterPage();
 Future<void> _openFlipperMapPage(BuildContext context) async {
   await openRoute(context, AppRoute.archiveMap);
 }
+
+Widget _buildPhoneFinderPage(BuildContext context) => const PhoneFinderPage();
 
 Widget _buildIrLibPage(BuildContext context) => const IrCategoriesPage();
 

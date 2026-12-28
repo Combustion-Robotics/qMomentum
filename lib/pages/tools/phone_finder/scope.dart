@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
-import '../../services/phone_finder/settings.dart';
+import '../../../services/phone_finder/settings.dart';
 
-/// Hands Phone Finder's settings to the Settings tile and page.
+/// Hands Phone Finder's settings to its tile on Tools and its page.
 ///
 /// `AppUpdateScope`'s shape, for its reasons. Absent on a platform where the
 /// phone cannot ring, and in a widget test that built no settings.

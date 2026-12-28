@@ -6,7 +6,7 @@ import '../pages/devices/controllers/device.dart';
 import '../pages/devices/device_scope.dart';
 import '../pages/option/app_update_scope.dart';
 import '../pages/option/diagnostics_scope.dart';
-import '../pages/option/phone_finder_scope.dart';
+import '../pages/tools/phone_finder/scope.dart';
 import '../services/app_update/controller.dart';
 import '../services/incoming_file/service.dart';
 import '../services/localization/controller.dart';
@@ -90,9 +90,9 @@ class QUnleashedApp extends StatefulWidget {
   /// is drawn.
   final AppUpdateController? appUpdate;
 
-  /// Whether and how the Flipper may ring this phone, on its way to Settings
-  /// through [PhoneFinderScope]. Null where the phone cannot ring, and Settings
-  /// has no tile for it then.
+  /// Whether and how the Flipper may ring this phone, on its way to Tools
+  /// through [PhoneFinderScope]. Null where the phone cannot ring, and Tools has
+  /// no tile for it then.
   final PhoneFinderSettings? phoneFinder;
 
   /// Whether the side bar of a wide window shows its names, read by `main()`

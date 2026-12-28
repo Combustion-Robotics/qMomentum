@@ -241,16 +241,6 @@
     "description": "Explanation under the Sync time on start toggle."
   },
 
-  "settingsPhoneFinderTitle": "Phone Finder",
-  "@settingsPhoneFinderTitle": {
-    "description": "Title of the Phone Finder settings screen, of its tile on the Settings screen, and the name of the app on the Flipper."
-  },
-
-  "settingsPhoneFinderSubtitle": "Ring this phone from your Flipper",
-  "@settingsPhoneFinderSubtitle": {
-    "description": "Subtitle under the Phone Finder tile on the Settings screen."
-  },
-
   "phoneFinderEnabled": "Let my Flipper ring this phone",
   "@phoneFinderEnabled": {
     "description": "Toggle: turns Phone Finder on."
@@ -3987,6 +3977,16 @@
   "toolPixelDrawSubtitle": "Draw, manage projects and import dolphin animations",
   "@toolPixelDrawSubtitle": {
     "description": "Explanation of the Pixel Draw tool."
+  },
+
+  "toolPhoneFinder": "Phone Finder",
+  "@toolPhoneFinder": {
+    "description": "Name of the Phone Finder tool: its tile on the Tools screen, the title of its screen, and the name of the app on the Flipper."
+  },
+
+  "toolPhoneFinderSubtitle": "Ring this phone from your Flipper",
+  "@toolPhoneFinderSubtitle": {
+    "description": "Explanation of the Phone Finder tool."
   },
 
   "toolsGroupApps": "Apps",

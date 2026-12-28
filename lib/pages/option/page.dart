@@ -8,7 +8,6 @@ import '../../services/home_widget/service.dart';
 import '../../services/localization/l10n.dart';
 import '../../theme/theme.dart';
 import 'app_update_scope.dart';
-import 'phone_finder_scope.dart';
 import 'pages/app_updates.dart';
 import 'pages/apps.dart';
 import 'pages/device.dart';
@@ -16,7 +15,6 @@ import 'pages/diagnostics.dart';
 import 'pages/flibler.dart';
 import 'pages/language.dart';
 import 'pages/map.dart';
-import 'pages/phone_finder.dart';
 import 'pages/push.dart';
 import 'pages/storage.dart';
 import 'pages/theme.dart';
@@ -141,14 +139,6 @@ class SettingsPage extends StatelessWidget {
                 color: const Color(0xFFFF8A65),
                 page: (_) => const DeviceSettingsPage(),
               ),
-              if (PhoneFinderScope.maybeOf(context) != null)
-                _Category(
-                  title: context.l10n.settingsPhoneFinderTitle,
-                  subtitle: context.l10n.settingsPhoneFinderSubtitle,
-                  asset: 'assets/ic/device/ring.svg',
-                  color: const Color(0xFF26A69A),
-                  page: (_) => const PhoneFinderSettingsPage(),
-                ),
               _Category(
                 title: context.l10n.settingsNotificationsTitle,
                 subtitle: context.l10n.settingsNotificationsSubtitle,

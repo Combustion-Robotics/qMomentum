@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qunleashed/components/cardlist.dart';
 import 'package:qunleashed/pages/tools/overview/models/tool.dart';
 import 'package:qunleashed/pages/tools/overview/page.dart';
+import 'package:qunleashed/pages/tools/phone_finder/scope.dart';
 import 'package:qunleashed/services/localization/l10n.dart';
+import 'package:qunleashed/services/phone_finder/settings.dart';
 import 'package:qunleashed/theme/theme.dart';
 
 import 'view_size.dart';
@@ -44,5 +46,29 @@ void main() {
     // Its keys are for RFID tags too.
     expectIn(l10n.toolsGroupFileUtils, [l10n.toolKeyDicts], held: true);
     expectIn(l10n.toolsGroupNfc, [l10n.toolKeyDicts], held: false);
+  });
+
+  testWidgets('Phone Finder is there only where the phone can ring', (
+    tester,
+  ) async {
+    sizeView(tester, const Size(900, 2400));
+    Widget app(Widget home) => MaterialApp(
+      theme: buildAppTheme(Brightness.dark, const Color(0xFFCC241D)),
+      home: home,
+    );
+    await tester.pumpWidget(app(const ToolsPage()));
+    await tester.pump();
+    expect(find.text(l10n.toolPhoneFinder), findsNothing);
+
+    await tester.pumpWidget(
+      app(
+        PhoneFinderScope(
+          notifier: PhoneFinderSettings(),
+          child: const ToolsPage(),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text(l10n.toolPhoneFinder), findsOneWidget);
   });
 }

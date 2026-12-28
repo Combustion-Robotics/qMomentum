@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qunleashed/components/codec/fap/info.dart';
-import 'package:qunleashed/pages/option/pages/phone_finder.dart';
-import 'package:qunleashed/pages/option/phone_finder_scope.dart';
+import 'package:qunleashed/pages/tools/phone_finder/page.dart';
+import 'package:qunleashed/pages/tools/phone_finder/scope.dart';
 import 'package:qunleashed/services/localization/l10n.dart';
 import 'package:qunleashed/services/permissions/center.dart';
 import 'package:qunleashed/services/permissions/scope.dart';
@@ -79,7 +79,7 @@ void main() {
           notifier: PermissionCenter(probes: const {}),
           child: PhoneFinderScope(
             notifier: settings,
-            child: const PhoneFinderSettingsPage(),
+            child: const PhoneFinderPage(),
           ),
         ),
       ),
