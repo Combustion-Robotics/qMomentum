@@ -1,0 +1,37 @@
+name: Phone Finder app
+
+# Builds the Flipper half of Phone Finder against the Momentum release SDK. The
+# app ships the result as assets/flipper/phone_finder.fap: after a change to the
+# source, or a Momentum release with a new API major version, replace that file
+# with this run's artifact.
+on:
+  pull_request:
+    paths:
+      - flipper_apps/phone_finder/**
+      - .github/workflows/phone-finder-app.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the .fap
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ufbt==0.2.6
+      - run: ufbt update --index-url=https://up.momentum-fw.dev/firmware/directory.json --channel=release
+      - name: Build
+        working-directory: flipper_apps/phone_finder
+        run: ufbt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-finder-fap
+          path: flipper_apps/phone_finder/dist/*.fap
+          if-no-files-found: error
+          retention-days: 30
