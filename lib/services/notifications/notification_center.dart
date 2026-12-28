@@ -14,6 +14,10 @@ class NotificationCenter {
       FlutterLocalNotificationsPlugin();
   bool _initialized = false;
 
+  /// Kept apart from [_initialized]: `PhoneFinderService` may be the first to
+  /// need the plugin, and it has no handler of its own for a tap.
+  void Function(String? payload)? _onTap;
+
   FlutterLocalNotificationsPlugin get plugin => _plugin;
 
   bool get isReady => _initialized;
@@ -22,6 +26,7 @@ class NotificationCenter {
     bool requestPermissions = true,
     void Function(String? payload)? onNotificationTap,
   }) async {
+    _onTap = onNotificationTap ?? _onTap;
     if (_initialized) return;
 
     final settings = InitializationSettings(
@@ -49,13 +54,13 @@ class NotificationCenter {
     await _plugin.initialize(
       settings: settings,
       onDidReceiveNotificationResponse: (response) {
-        onNotificationTap?.call(response.payload);
+        _onTap?.call(response.payload);
       },
     );
 
     final launchDetails = await _plugin.getNotificationAppLaunchDetails();
     if (launchDetails?.didNotificationLaunchApp ?? false) {
-      onNotificationTap?.call(launchDetails?.notificationResponse?.payload);
+      _onTap?.call(launchDetails?.notificationResponse?.payload);
     }
 
     if (requestPermissions) {

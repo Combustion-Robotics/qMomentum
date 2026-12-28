@@ -181,6 +181,11 @@
             android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
             android:foregroundServiceType="connectedDevice|location"
             android:exported="false" />
+        <!-- Serves the Found it button of Phone Finder's notification. The
+             plugin does not declare it, the app must. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ActionBroadcastReceiver"
+            android:exported="false" />
         <service
             android:name=".incoming.CopyFileService"
             android:exported="false" />

@@ -241,6 +241,126 @@
     "description": "Explanation under the Sync time on start toggle."
   },
 
+  "settingsPhoneFinderTitle": "Phone Finder",
+  "@settingsPhoneFinderTitle": {
+    "description": "Title of the Phone Finder settings screen, of its tile on the Settings screen, and the name of the app on the Flipper."
+  },
+
+  "settingsPhoneFinderSubtitle": "Ring this phone from your Flipper",
+  "@settingsPhoneFinderSubtitle": {
+    "description": "Subtitle under the Phone Finder tile on the Settings screen."
+  },
+
+  "phoneFinderEnabled": "Let my Flipper ring this phone",
+  "@phoneFinderEnabled": {
+    "description": "Toggle: turns Phone Finder on."
+  },
+
+  "phoneFinderEnabledSubtitle": "Open Phone Finder on the Flipper to make this phone ring, even on silent. The app keeps running in the background.",
+  "@phoneFinderEnabledSubtitle": {
+    "description": "Explanation under the toggle that turns Phone Finder on."
+  },
+
+  "phoneFinderInstall": "Install the Flipper app",
+  "@phoneFinderInstall": {
+    "description": "Row that opens the page that installs the Phone Finder app on the connected Flipper."
+  },
+
+  "phoneFinderInstallSubtitle": "Puts Phone Finder on the connected Flipper.",
+  "@phoneFinderInstallSubtitle": {
+    "description": "Explanation under the row that installs the Phone Finder app."
+  },
+
+  "phoneFinderGroupRinging": "When it rings",
+  "@phoneFinderGroupRinging": {
+    "description": "Heading of the group of settings for how the phone rings when the Flipper looks for it."
+  },
+
+  "phoneFinderSound": "Sound",
+  "@phoneFinderSound": {
+    "description": "Row that opens the system's sound picker, for the sound the phone plays when the Flipper looks for it."
+  },
+
+  "phoneFinderSoundDefault": "Default alarm sound",
+  "@phoneFinderSoundDefault": {
+    "description": "Shown under Sound when none has been chosen."
+  },
+
+  "phoneFinderSoundFailed": "Could not open the sound picker",
+  "@phoneFinderSoundFailed": {
+    "description": "Error shown when the system's sound picker did not open."
+  },
+
+  "phoneFinderVibrate": "Vibrate",
+  "@phoneFinderVibrate": {
+    "description": "Toggle: the phone vibrates while it rings."
+  },
+
+  "phoneFinderVibrateSubtitle": "Vibrate while the phone rings.",
+  "@phoneFinderVibrateSubtitle": {
+    "description": "Explanation under the Vibrate toggle."
+  },
+
+  "phoneFinderFlash": "Blink the flashlight",
+  "@phoneFinderFlash": {
+    "description": "Toggle: the flashlight blinks while the phone rings."
+  },
+
+  "phoneFinderFlashSubtitle": "Helps in a dark room, or with the phone under the couch.",
+  "@phoneFinderFlashSubtitle": {
+    "description": "Explanation under the Blink the flashlight toggle."
+  },
+
+  "phoneFinderFoundButton": "Found it button",
+  "@phoneFinderFoundButton": {
+    "description": "Toggle: the notification has a button that stops the ringing."
+  },
+
+  "phoneFinderFoundButtonSubtitle": "Stop the ringing from the notification. Swiping it away works too.",
+  "@phoneFinderFoundButtonSubtitle": {
+    "description": "Explanation under the Found it button toggle."
+  },
+
+  "phoneFinderAutoStop": "Stop after 2 minutes",
+  "@phoneFinderAutoStop": {
+    "description": "Toggle: the ringing stops on its own after two minutes."
+  },
+
+  "phoneFinderAutoStopSubtitle": "Saves the battery when nobody finds the phone.",
+  "@phoneFinderAutoStopSubtitle": {
+    "description": "Explanation under the Stop after 2 minutes toggle."
+  },
+
+  "notificationChannelPhoneFinder": "Phone Finder",
+  "@notificationChannelPhoneFinder": {
+    "description": "Name of the Android notification channel for the ringing. Shown in the system's notification settings."
+  },
+
+  "notificationPhoneFinderTitle": "Your Flipper is looking for this phone",
+  "@notificationPhoneFinderTitle": {
+    "description": "Title of the notification shown while the phone rings."
+  },
+
+  "notificationPhoneFinderBody": "Swipe away to stop the ringing.",
+  "@notificationPhoneFinderBody": {
+    "description": "Body of the notification shown while the phone rings."
+  },
+
+  "notificationPhoneFinderFound": "Found it",
+  "@notificationPhoneFinderFound": {
+    "description": "Button on the notification shown while the phone rings. Stops the ringing."
+  },
+
+  "notificationPhoneFinderReadyTitle": "Phone Finder is on",
+  "@notificationPhoneFinderReadyTitle": {
+    "description": "Title of the ongoing background notification while no Flipper is connected."
+  },
+
+  "notificationPhoneFinderReadyBody": "Waiting for your Flipper",
+  "@notificationPhoneFinderReadyBody": {
+    "description": "Body of the ongoing background notification while no Flipper is connected."
+  },
+
   "settingsNotificationsTitle": "Notifications",
   "@settingsNotificationsTitle": {
     "description": "Title of the notification settings screen, and of its tile on the Settings screen."

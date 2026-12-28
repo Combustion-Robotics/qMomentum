@@ -102,6 +102,13 @@ class MainActivity : FlutterActivity() {
         FlutterEngineHolder.existing()?.let { HomeWidgetChannel.pick(it, widgetId) }
     }
 
+    @Deprecated("The replacement needs a ComponentActivity, which this is not")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (PhoneFinderChannel.onActivityResult(this, requestCode, resultCode, data)) return
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         if (HomeWidgetChannel.activity === this) HomeWidgetChannel.activity = null
         gnssMethodChannel?.setMethodCallHandler(null)

@@ -43,9 +43,12 @@ class BleForegroundService with WidgetsBindingObserver {
 
   bool _started = false;
   bool _initialized = false;
-  // The desired state derived from the connection lifecycle: true while a
-  // session is live or being (re)established.
-  bool _wantRunning = false;
+  // Derived from the connection lifecycle: true while a session is live or
+  // being (re)established.
+  bool _linkActive = false;
+  // Asked for with no link either: see [holdWithoutLink].
+  bool _held = false;
+  bool get _wantRunning => _linkActive || _held;
   String _deviceName = 'Flipper Zero';
   // Whether the app is currently in the foreground. The FGS can only be started
   // while this is true.
@@ -94,7 +97,7 @@ class BleForegroundService with WidgetsBindingObserver {
     // notification must never claim a connection that no longer exists.
     if (await FlutterForegroundTask.isRunningService) {
       _serviceRunning = true;
-      _wantRunning = client.isConnected || client.isConnecting;
+      _linkActive = client.isConnected || client.isConnecting;
       _sync();
     }
   }
@@ -105,8 +108,20 @@ class BleForegroundService with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _sub?.cancel();
     _sub = null;
-    _wantRunning = false;
+    _linkActive = false;
+    _held = false;
     _sync();
+  }
+
+  /// Keeps the service up while no Flipper is connected, or stops doing so.
+  ///
+  /// For Phone Finder: the phone has to answer a Flipper that comes back after
+  /// hours away, and by then Android has long stopped a process that nothing
+  /// was holding - and would not let the service start from the background.
+  void holdWithoutLink(bool hold) {
+    if (_held == hold) return;
+    _held = hold;
+    if (_started) _sync();
   }
 
   @override
@@ -123,7 +138,7 @@ class BleForegroundService with WidgetsBindingObserver {
     // window where the screen may already be off. Starting as early as
     // `connecting` ensures the service comes up while the user is still in the
     // foreground initiating the connection.
-    _wantRunning = state.connected || state.connecting || state.reconnecting;
+    _linkActive = state.connected || state.connecting || state.reconnecting;
     if (state.device?.name case final name? when name.isNotEmpty) {
       _deviceName = name;
     }
@@ -193,6 +208,14 @@ class BleForegroundService with WidgetsBindingObserver {
     );
   }
 
+  String get _notificationTitle => _linkActive
+      ? l10n.notificationBackgroundLinkTitle(_deviceName)
+      : l10n.notificationPhoneFinderReadyTitle;
+
+  String get _notificationBody => _linkActive
+      ? l10n.notificationBackgroundLinkBody
+      : l10n.notificationPhoneFinderReadyBody;
+
   Future<void> _startService() async {
     // Re-check under the serialized op: state may have changed while queued.
     if (_serviceRunning || !_wantRunning || !_foreground) return;
@@ -256,8 +279,8 @@ class BleForegroundService with WidgetsBindingObserver {
     final result = await FlutterForegroundTask.startService(
       serviceId: _serviceId,
       serviceTypes: serviceTypes,
-      notificationTitle: l10n.notificationBackgroundLinkTitle(_deviceName),
-      notificationText: l10n.notificationBackgroundLinkBody,
+      notificationTitle: _notificationTitle,
+      notificationText: _notificationBody,
     );
     if (result is ServiceRequestSuccess) {
       _serviceRunning = true;
@@ -312,8 +335,8 @@ class BleForegroundService with WidgetsBindingObserver {
     if (!_serviceRunning) return;
     try {
       await FlutterForegroundTask.updateService(
-        notificationTitle: l10n.notificationBackgroundLinkTitle(_deviceName),
-        notificationText: l10n.notificationBackgroundLinkBody,
+        notificationTitle: _notificationTitle,
+        notificationText: _notificationBody,
       );
     } catch (e) {
       LogService.warn('[ForegroundService] update failed: $e');

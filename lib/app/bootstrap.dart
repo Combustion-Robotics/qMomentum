@@ -13,6 +13,9 @@ import '../services/guarded.dart';
 import '../services/location/position_feed.dart';
 import '../services/notifications/push_service.dart';
 import '../services/permissions/center.dart';
+import '../services/phone_finder/ringer.dart';
+import '../services/phone_finder/service.dart';
+import '../services/phone_finder/settings.dart';
 import '../services/rpc/gps/geolocator_gps_provider.dart';
 import '../services/rpc/gps/gps_responder.dart';
 import '../services/rpc/network/network_responder.dart';
@@ -22,6 +25,7 @@ import '../services/rpc/network/network_responder.dart';
 void bootstrapAmbientServices(
   PermissionCenter permissions,
   PositionFeed positions,
+  PhoneFinderSettings? phoneFinder,
 ) {
   final client = FlipperOneClient().get();
 
@@ -84,6 +88,19 @@ void bootstrapAmbientServices(
   // Answers network requests from custom firmware apps with the phone's
   // internet connection.
   client.attachNetworkResponder();
+
+  // Rings when the Phone Finder app on the Flipper asks.
+  if (phoneFinder != null) {
+    _start(
+      'phone finder',
+      PhoneFinderService(
+        client: client,
+        settings: phoneFinder,
+        ringer: AndroidPhoneRinger(),
+        onEnabled: BleForegroundService.instance.holdWithoutLink,
+      ).start,
+    );
+  }
 
   // Battery/storage polling is pointless while nobody can see it; freezing it
   // in the background saves both the phone's and the Flipper's battery.
