@@ -2,6 +2,7 @@ package com.darkflippers.qunleashed.widget
 
 import android.content.Context
 import com.darkflippers.qunleashed.MediaRemoteChannel
+import com.darkflippers.qunleashed.PhoneFinderChannel
 import com.darkflippers.qunleashed.incoming.IncomingFileChannel
 import io.flutter.FlutterInjector
 import io.flutter.embedding.engine.FlutterEngine
@@ -56,5 +57,6 @@ object FlutterEngineHolder {
             mediaRemoteChannel = MediaRemoteChannel(context.applicationContext, engine)
         }
         IncomingFileChannel.attach(context, engine)
+        PhoneFinderChannel.attach(context, engine)
     }
 }

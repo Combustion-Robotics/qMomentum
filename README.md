@@ -120,6 +120,7 @@ qMomentum keeps the familiar companion-app workflows from the original Flipper A
 
 ### Tools
 
+- **Phone Finder** (Android). Lost your phone? The Flipper makes it ring and shows how close it is over Bluetooth. Turn it on and install its Flipper app in Tools > Phone Finder.
 - **Pixel Draw.** A pixel-art editor for the Flipper screen: project manager, multi-frame animations, dolphin animation import and live preview directly on the device display.
 - **Extract MIFARE Keys.** MIFARE Classic Mfkey32 key recovery from device nonces, computed natively on the phone.
 - **Remotes Library.** Official infrared remote source plus the public `Lucaslhm/Flipper-IRDB` repository: browse by brand/category, search the whole library, preview and edit `.ir` files, save remotes into the local archive or send them straight to `/ext/infrared`.

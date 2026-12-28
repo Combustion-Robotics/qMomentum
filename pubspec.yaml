@@ -223,6 +223,8 @@ dev_dependencies:
   # `file_picker` 12.0.0 split into one package per platform. `file_picker`
   # brings it transitively; declared here because a test imports it directly.
   android_file_picker: ^2.1.5
+  # Runs the phone finder's minutes of polling on a clock the test holds.
+  fake_async: ^1.3.3
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
@@ -345,4 +347,5 @@ flutter:
     - assets/anim/L3_Fireplace_128x64/
     - assets/anim/ladybird/
     - assets/atp/
+    - assets/flipper/
     - LICENSE

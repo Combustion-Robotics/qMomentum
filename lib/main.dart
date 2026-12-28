@@ -27,6 +27,7 @@ import 'services/location/position_feed.dart';
 import 'services/permissions/center.dart';
 import 'services/permissions/permission.dart';
 import 'services/permissions/probes.dart';
+import 'services/phone_finder/settings.dart';
 import 'services/storage/permissions.dart';
 import 'services/home_widget/service.dart';
 import 'services/home_widget/settings.dart';
@@ -387,6 +388,9 @@ Future<void> _runApp(AppCore core) async {
   // Android only: files other apps open or share with this one. Here and not in
   // `_initCore`: there is no screen in `widgetMain()` to open one on.
   final incomingFiles = Platform.isAndroid ? IncomingFiles() : null;
+  // Android only: iOS mutes a notification on silent and does not let a
+  // background app play a sound of its own.
+  final phoneFinder = Platform.isAndroid ? PhoneFinderSettings() : null;
   // Linux only: Windows and macOS put the window back in their runners,
   // before Dart runs. Bounded for the reason `LinuxWindowSize.restore` gives.
   final windowSize = Platform.isLinux ? LinuxWindowSize() : null;
@@ -423,10 +427,11 @@ Future<void> _runApp(AppCore core) async {
         rail: rail,
         snow: snow,
         incomingFiles: incomingFiles,
+        phoneFinder: phoneFinder,
       ),
     ),
   );
-  bootstrapAmbientServices(core.permissions, positions);
+  bootstrapAmbientServices(core.permissions, positions, phoneFinder);
   // After the first frame is queued, so a slow network is never in front of
   // the window appearing. `start` never throws; `guarded` is for the label.
   unawaited(guarded('[AppUpdate] first check', appUpdate.start));

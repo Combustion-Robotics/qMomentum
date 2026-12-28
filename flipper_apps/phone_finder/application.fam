@@ -1,0 +1,13 @@
+App(
+    appid="phone_finder",
+    name="Phone Finder",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="phone_finder_app",
+    requires=["gui", "bt", "storage"],
+    stack_size=2 * 1024,
+    fap_category="Bluetooth",
+    fap_version="1.0",
+    fap_icon="phone_finder.png",
+    fap_icon_assets="images",
+    fap_description="Rings your phone and shows how close it is",
+)

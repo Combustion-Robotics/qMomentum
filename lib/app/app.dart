@@ -6,6 +6,7 @@ import '../pages/devices/controllers/device.dart';
 import '../pages/devices/device_scope.dart';
 import '../pages/option/app_update_scope.dart';
 import '../pages/option/diagnostics_scope.dart';
+import '../pages/tools/phone_finder/scope.dart';
 import '../services/app_update/controller.dart';
 import '../services/incoming_file/service.dart';
 import '../services/localization/controller.dart';
@@ -13,6 +14,7 @@ import '../services/location/position_feed.dart';
 import '../services/location/scope.dart';
 import '../services/permissions/center.dart';
 import '../services/permissions/scope.dart';
+import '../services/phone_finder/settings.dart';
 import '../services/telemetry/settings.dart';
 import '../services/localization/l10n.dart';
 import '../theme/snow/scope.dart';
@@ -36,6 +38,7 @@ class QUnleashedApp extends StatefulWidget {
     this.rail,
     this.snow,
     this.incomingFiles,
+    this.phoneFinder,
   });
 
   /// The one the composition root resolved. Everything below is given this
@@ -86,6 +89,11 @@ class QUnleashedApp extends StatefulWidget {
   /// pumping the app has no use for either. Without one, nothing about updates
   /// is drawn.
   final AppUpdateController? appUpdate;
+
+  /// Whether and how the Flipper may ring this phone, on its way to Tools
+  /// through [PhoneFinderScope]. Null where the phone cannot ring, and Tools has
+  /// no tile for it then.
+  final PhoneFinderSettings? phoneFinder;
 
   /// Whether the side bar of a wide window shows its names, read by `main()`
   /// before the first frame. Built here when nobody does, unread - so a test
@@ -170,7 +178,7 @@ class _QUnleashedAppState extends State<QUnleashedApp> {
                 child: PositionFeedScope(
                   feed: widget.positions,
                   child: _withScreenRecording(
-                    _withAppUpdate(_withSnow(child!)),
+                    _withPhoneFinder(_withAppUpdate(_withSnow(child!))),
                   ),
                 ),
               ),
@@ -205,6 +213,12 @@ class _QUnleashedAppState extends State<QUnleashedApp> {
         ScreenRecording(on: widget.diagnostics.shareReplay, child: child!),
     child: child,
   );
+
+  Widget _withPhoneFinder(Widget child) {
+    final phoneFinder = widget.phoneFinder;
+    if (phoneFinder == null) return child;
+    return PhoneFinderScope(notifier: phoneFinder, child: child);
+  }
 
   Widget _withAppUpdate(Widget child) {
     final appUpdate = widget.appUpdate;
